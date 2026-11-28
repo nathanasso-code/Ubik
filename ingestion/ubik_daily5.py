@@ -45,10 +45,28 @@ TOPICS = {
 }
 TEXT_CHARS = 8000
 BUDGET = float(os.getenv("DAILY_BUDGET", "1.20"))
+# 29 November 2026: the same pipeline for the margin of a node (tools/node_margin.py in the corpus repository): a JSON
+# file in UBIK_DAILY_CONFIG gives the subject ("macro", "macro_breve"), the sub-topics (one per module: {key: [name,
+# perimeter]}) and the line on topic assignment ("regole"). Without it nothing changes, prompt hash included.
+CONFIG = json.loads(Path(os.environ["UBIK_DAILY_CONFIG"]).read_text()) if os.getenv("UBIK_DAILY_CONFIG") else None
+if CONFIG:
+    TOPICS = {k: tuple(v) for k, v in CONFIG["sottotemi"].items()}
+AI_RULE = "Topic assignment is about the subject, not the industry:"
+
+
+def configured(raw):
+    if not CONFIG:
+        return raw
+    raw = raw.replace("about artificial intelligence.", f"about {CONFIG['macro']}.").replace(
+        "mainly about artificial intelligence", f"mainly about {CONFIG['macro_breve']}").replace(
+        "if AI is", f"if {CONFIG['macro_breve']} is").replace(
+        " (a named data center, a power or water figure, a job or wage effect, a lawsuit or licence, a rule or ruling)", "")
+    lines = [CONFIG.get("regole", "") if x.startswith(AI_RULE) else x for x in raw.splitlines()]
+    return "\n".join(x for x in lines if x is not None) + "\n"
 
 
 def note_prompt():
-    raw = (PROMPTS / "nota.txt").read_text()
+    raw = configured((PROMPTS / "nota.txt").read_text())
     if os.getenv("NOTE_EXTRA") == "1":  # the catalogued note (11 November, on trial): references, figures, names, credits
         raw = raw.rstrip() + "\n" + (PROMPTS / "nota-extra.txt").read_text()
     topics = "\n".join(f'- "{k}": {p}' for k, (_, p) in TOPICS.items())
