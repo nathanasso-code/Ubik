@@ -157,7 +157,8 @@ non può seguire. Senza eccezioni:
 
 1. Leggere i tre giri del 28 sera sul laboratorio (contributi in più dall'apertura di tutti i risultati, quota trovata
    solo dalle API, costo reale) e tirare le somme con la redazione su che cosa si è raccolto.
-2. Il vincolo sulle lingue nel pianificatore; le parti come ancore (canali ufficiali delle istituzioni seguiti ogni
+2. Leggere il giro di prova del 28 notte (filtro corretto e quote per lingua, 6.2 e 6.4), poi la misura contro
+   Wikipedia e la ripubblicazione del nodo. Le parti come ancore (canali ufficiali delle istituzioni seguiti ogni
    giorno); termini GitHub da persone e progetti chiave; il controllo di credibilità degli autori e dei siti (il caso
    Nielsen; le card a latere includono aggregatori poco affidabili).
 3. Il registro unico: i raccoglitori passano uno alla volta al registro (prima i siti, poi autori e canali, infine i
@@ -398,6 +399,16 @@ nelle lingue della stampa del campo; non ricercare invano due volte lo stesso do
 Il giro si chiude con il conteggio (`tally`): ci si ferma quando un giro porta meno di `min=` contributi nuovi. Dal 28
 novembre le ricerche sono **adattive**: nella stessa esecuzione un giro ha il doppio delle ricerche che hanno portato un
 contributo nuovo nel giro prima (almeno 8 e un terzo di `q=`, al più `q=`; `ricerche_fruttuose` in `catena.json`).
+Dal 28 novembre (notte) le **quote per lingua** sono nel codice (`tools/node_languages.py`, `quotas`; `balance` in
+`tools/entity_rounds.py`), perché tre giri del laboratorio avevano l'80% delle ricerche in inglese nonostante la regola
+nel prompt. Un nodo dichiara in `scout.json` la sua **portata**: `geografica` (il valore di base: le lingue dei fatti e
+delle parti, `languages`, più quelle dei domini delle ancore; inglese al massimo al 50%) o `trasversale` (un campo,
+una tecnologia, una scienza: tutte le lingue principali, en zh es fr de ja ru pt it ar ko, più quelle dichiarate;
+inglese al massimo al 40%). Le ricerche non inglesi si dividono tra le altre lingue, prima quelle cercate meno nei giri
+precedenti (`ricerche_per_lingua` in ogni giro di `catena.json`): con poche ricerche le lingue si alternano. Il
+pianificatore riceve le quote (`quote_lingue`); se una lingua resta sotto, una chiamata in più chiede solo quelle
+(`lingue_mancanti`, meno di un centesimo); le ricerche inglesi oltre la quota lasciano il posto, e se mancano ricerche
+nelle altre lingue l'inglese riempie il giro. Il laboratorio è `trasversale`.
 
 ### 6.3 Le vie dello scout (`tools/scout.py discover`)
 
@@ -427,9 +438,17 @@ senza credito, si passa all'altro e il bilancio dà l'allarme.
 
 **Primo livello, il filtro per codice** (`tools/rank_candidates.py`). Senza aprire le pagine, da indirizzo, titolo, menzioni e voci: nomina il caso (frasi, coppie di parole come «fair use»,
 parole distintive, traslitterazioni, plurali), è uno studio, un documento ufficiale, un repository; la data del caso
-nell'indirizzo; trovato cercando il caso (Bluesky, Hacker News, casa) con un titolo. Toglie piattaforme e post social,
+nell'indirizzo; trovato cercando il caso (Bluesky, Hacker News, casa, e dal 28 novembre i motori) con un titolo. Toglie piattaforme e post social,
 pagine di servizio, titoli da motore di ricerca. Ogni segnale ha un peso visibile nella classifica
 (`reports/scout/<nodo>/rank.json`). Tiene circa un terzo dei candidati. Costo zero.
+Lo scarto eccessivo dei risultati dei motori (28 novembre): i risultati di Exa e Tavily alle ricerche della catena non
+avevano il segno «trovato cercando il caso», e passavano solo se titolo o indirizzo contenevano i termini di partenza
+del nodo (frasi generiche come «AI mathematics 2026 OpenAI proof Erdős problems»), mentre le ricerche della catena
+vanno su nomi e documenti precisi. Rifatta la prova sui 693 contributi del laboratorio come se li avessero trovati
+solo i motori: 102 sarebbero stati scartati (il postmortem di de Moura, «FLT: Anthropic has beaten me to it» di
+Buzzard, lo Stacks Project, il resoconto del Riemann-Projekt). Ora contano come trovati cercando il caso; restano le
+esclusioni di piattaforme, post, pagine di servizio e home, e ogni pagina che passa è letta dal giudice. Sui nodi di
+prova (fair use, weight space, Maidan) la classifica e le scelte della redazione non cambiano.
 
 **Secondo livello, il giudizio** (`tools/judge_candidates.py`, `prompts/judge-node.txt`). Gira nello stesso giro dello scout, così
 vede anche le pagine trovate solo dai motori (che non si conservano). Per i primi `k=` della classifica apre la pagina, ne prende le prime 1.400 parole e chiede a DeepSeek V4.1 Flash (circa 0,0003 $ a pagina): è pertinente? che tipo di pagina? è
@@ -604,7 +623,9 @@ L'elenco unico di Ubik. Aggiornato il 28 novembre.
 - L'aggiornamento quotidiano del laboratorio (5:17 UTC): verificare ogni giorno che parta e che il bilancio sia pulito.
 
 **Da fare, acquisizione**
-1. Vincolo sulle lingue nel pianificatore (quote di ricerche non inglesi secondo le lingue del nodo).
+1. Fatto il 28 notte: quote per lingua nel pianificatore (6.2) e filtro corretto per i risultati dei motori (6.4); da
+   verificare sul giro di prova. Da valutare: tradurre i termini del nodo anche nelle lingue principali per i nodi
+   trasversali (`tools/node_languages.py`, frazioni di centesimo).
 2. Le parti come ancore: i canali ufficiali delle istituzioni del campo seguiti ogni giorno.
 3. Termini GitHub ricavati da persone e progetti chiave.
 4. Controllo di credibilità di autori e siti (il caso Nielsen; aggregatori nelle card a latere).
