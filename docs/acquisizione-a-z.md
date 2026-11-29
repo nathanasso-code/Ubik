@@ -661,6 +661,23 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    parole) e la pagina di prova ha l'interruttore «Mostra la provenienza». Prova su «La disputa su Navier-Stokes»
    (`reportage_ns.py`, `reports/nodi/ia-matematica/reportage-navier-stokes.html`): 49 frasi, 45% attribuzioni dalle
    fonti, 42% contesto dalle fonti, 6% sfondo del modello, 8% voce dell'autore; zero problemi.
+   **Plagio e citazione (29 novembre, sera; redazione).** La prima versione poggiava per un terzo su un solo articolo
+   (Scientific American) e ne mostrava in pubblico, parola per parola, più di metà (467 parole su 825). Due tetti,
+   controllati da `reportage.py`: nessuna fonte secondaria (stampa, analisi: chi racconta la vicenda, non chi la fa)
+   oltre un quarto delle parole del modulo, mentre le fonti primarie (le parti, i documenti, gli studi, le istituzioni)
+   sono libere; i passi mostrati in pubblico, per ogni fonte, al più 100 parole e un decimo del suo testo, voci in
+   evidenza comprese, mentre i passi completi restano nel registro interno (`traccia-<modulo>.json`, `per_fonte`, nel
+   repository privato). Un fatto riportato da molte testate si cita dalla fonte primaria o dalla Matrice che le
+   riunisce; ciò che è proprio di una testata (le sue interviste, le sue analisi) resta, attribuito in modo esplicito.
+   Se il tetto non basta con una sola fonte a disposizione si provano entrambe le strade (redazione): cercare altre
+   fonti (`da_cercare` nella traccia, per il prossimo giro della catena) e accorciare quella parte. Seconda versione:
+   Scientific American dal 32% al 16% del modulo, 82 parole pubbliche su 825; fonti da 11 a 14, come nel modulo
+   attuale (recuperate la cronologia di Cambridge, le critiche sottoscritte da più di 8.000 ricercatori secondo
+   Retraction Watch, il gruppo consultivo di OpenAI di cui fa parte De Lellis); zero problemi.
+   **Chi sceglie le fonti del testo (idea della redazione, 29 novembre).** Dopo la scrematura già stabilita (giudice,
+   Matrici, confronto con il testo), Claude decide quali fonti entrano nel testo secondo il contributo che portano,
+   leggendo quelle proposte e, per ogni fatto, la fonte migliore della sua Matrice; ogni scelta è registrata con il
+   motivo (`margine/lette.json`) e la redazione può sempre cambiarla (`margine/redazione.json`).
    **Note e Matrici (principio discusso il 29 novembre).** Una nota rimanda sempre alla Matrice intera; quando la frase
    porta un dato puntuale (un numero, una citazione, chi ha detto cosa) la nota apre la Matrice sulla card e sulla fonte
    che lo sostengono. Il discrimine è la specie della frase, non una scelta tra le card. Da realizzare quando le note
