@@ -51,6 +51,10 @@ BUDGET = float(os.getenv("DAILY_BUDGET", "1.20"))
 CONFIG = json.loads(Path(os.environ["UBIK_DAILY_CONFIG"]).read_text()) if os.getenv("UBIK_DAILY_CONFIG") else None
 if CONFIG:
     TOPICS = {k: tuple(v) for k, v in CONFIG["sottotemi"].items()}
+    # words every piece of a node shares (Lean, proof, OpenAI for the AI-and-mathematics node) prove nothing about the
+    # same event: the first run fused Navier-Stokes, Fermat and AlphaProof into one matrice of 261 pieces on them
+    d4.GENERIC |= set(CONFIG.get("parole_generiche", []))
+    d4.NAME_GENERIC |= set(CONFIG.get("nomi_generici", []))
 AI_RULE = "Topic assignment is about the subject, not the industry:"
 
 
