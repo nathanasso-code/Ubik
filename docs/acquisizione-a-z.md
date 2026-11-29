@@ -643,7 +643,10 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    dimostrazioni reggono?»; Wolfram, Seewoo Lee e Tao all'Observer in «Capire o dimostrare?»; Meng, l'AHM sui dottorati
    e il summit di Harvard in «Chi forma i matematici»; i due documenti di OpenAI in «Chi decide le regole»; gli esperti
    di formalizzazione, la lettera di Gualtieri e la tavola rotonda dell'ICM in «Evoluzione o regressione?»); una resta
-   a margine. `margine/lette.json` dice dove è entrata ciascuna e perché quella no. Un pezzo sta nel modulo più specifico tra
+   a margine. `margine/lette.json` dice dove è entrata ciascuna e perché quella no; una fonte letta e lasciata fuori
+   non torna tra le proposte. Dopo la riscrittura il margine si è ricalcolato (784 fonti, tutte annotate; 0,0075 $ la
+   seconda passata) e il confronto propone un nuovo gruppo di 10 fonti per il testo: è il lavoro della prossima
+   revisione, a ogni giro le Matrici in evidenza si rinnovano. Un pezzo sta nel modulo più specifico tra
    quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (54 in evidenza, 77 altre, 18 gruppi per tema; 31 gruppi in tutto),
    172 di riserva, 58 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
 5. `gen_page2.py` scrive `reports/nodi/NODO/nodo.html`; la pagina si guarda a schermo (desktop e telefono) e si
