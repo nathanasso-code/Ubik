@@ -646,7 +646,25 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    a margine. `margine/lette.json` dice dove è entrata ciascuna e perché quella no; una fonte letta e lasciata fuori
    non torna tra le proposte. Dopo la riscrittura il margine si è ricalcolato (784 fonti, tutte annotate; 0,0075 $ la
    seconda passata) e il confronto propone un nuovo gruppo di 10 fonti per il testo: è il lavoro della prossima
-   revisione, a ogni giro le Matrici in evidenza si rinnovano. Un pezzo sta nel modulo più specifico tra
+   revisione, a ogni giro le Matrici in evidenza si rinnovano.
+   **Il testo come reportage (prova del 29 novembre, sera; redazione).** Il testo dei moduli era diventato una rassegna
+   di dichiarazioni. L'obiettivo è un prodotto più divulgativo, come il reportage di un giornale serio (narrazione,
+   argomenti, fatti, voci, prospettive), senza perdere il legame vincolante con le fonti. Tre specie di frase, ciascuna
+   con la sua regola controllata dal codice (`reports/nodi/ia-matematica/chat/reportage.py`): **fonte** (una o più
+   note; fatti della vicenda, numeri, attribuzioni, ma anche il contesto più ampio che le fonti danno oltre a ciò che
+   il modulo riportava, sempre con i passi ricopiati e i numeri ritrovati nei passi); **sfondo** (segnata `{sf}`:
+   conoscenza comune che il modello porta da sé, verificabile con una ricerca veloce; non nomina i protagonisti, non
+   attribuisce; il modello economico la verifica, `tools/node_margin.py background`, `prompts/node-background.txt`,
+   `sfondo` in `runs/margine.request`); **autore** (nessun segno: attacco, passaggi, domande, sintesi; niente cifre,
+   citazioni, attribuzioni, nomi assenti dalle frasi con nota). La provenienza di ogni frase è tracciata
+   (`chat/traccia-<modulo>.json`: specie, fonti, passi più vicini, controlli, verifica dello sfondo, conteggi in
+   parole) e la pagina di prova ha l'interruttore «Mostra la provenienza». Prova su «La disputa su Navier-Stokes»
+   (`reportage_ns.py`, `reports/nodi/ia-matematica/reportage-navier-stokes.html`): 49 frasi, 45% attribuzioni dalle
+   fonti, 42% contesto dalle fonti, 6% sfondo del modello, 8% voce dell'autore; zero problemi.
+   **Note e Matrici (principio discusso il 29 novembre).** Una nota rimanda sempre alla Matrice intera; quando la frase
+   porta un dato puntuale (un numero, una citazione, chi ha detto cosa) la nota apre la Matrice sulla card e sulla fonte
+   che lo sostengono. Il discrimine è la specie della frase, non una scelta tra le card. Da realizzare quando le note
+   dei nodi rimanderanno alle Matrici. Un pezzo sta nel modulo più specifico tra
    quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (54 in evidenza, 77 altre, 18 gruppi per tema; 31 gruppi in tutto),
    172 di riserva, 58 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
 5. `gen_page2.py` scrive `reports/nodi/NODO/nodo.html`; la pagina si guarda a schermo (desktop e telefono) e si
@@ -721,7 +739,8 @@ L'elenco unico di Ubik. Aggiornato il 28 novembre.
    Matrice documenta un passaggio, con un rapporto uno a uno tra affermazione e fonte, mentre nel giornale una Matrice
    può essere articolata in più card su aspetti diversi; non tutte le Matrici del giornale sarebbero così usabili nei
    nodi, e il nodo non offrirebbe Matrici articolate. (Misura: le Matrici del laboratorio hanno una card in 37 casi su
-   53, quelle del giornale del 16 novembre in 33 su 39: la pipeline è la stessa.) (Messa da parte il 29 novembre: i moduli come Matrici,
+   53, quelle del giornale del 16 novembre in 33 su 39: la pipeline è la stessa.) Direzione concordata il 29 novembre:
+   la nota rimanda alla Matrice intera, aperta sulla card quando la frase porta un dato puntuale (7.2). (Messa da parte il 29 novembre: i moduli come Matrici,
    troppo diversi per lunghezza e varietà. Idea prematura, da verificare: i moduli come contributi interni di Ubik, come
    lo sarebbero i post degli utenti, nel feed con titolo, testo espandibile e rimando al nodo.)
 5. Le reazioni nominate dalle testate chiuse ai programmi: cercarle in fonti leggibili (comunicati, blog degli autori,
