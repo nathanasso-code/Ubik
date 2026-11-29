@@ -314,6 +314,33 @@ Ogni sito che ha dato a un nodo un contributo con un fatto nuovo verificato nel 
 sitemap di robots.txt; mai per gli archivi generali come GitHub o arXiv) e ogni giorno se ne raccolgono le voci nuove
 (`corpus/siti/HOST/MESE.jsonl`: titolo, sintesi, indirizzo, data). La ricerca proprietaria (4.9) le interroga per ogni nodo; nel giornale
 entrano solo le voci di siti con almeno due fatti verificati e un termine dell'IA nel titolo, fino a 40 a settimana.
+
+**Credibilità (29 novembre, decisa con la redazione; `tools/sites.py fiducia`, in `sites.yml` dopo l'approvazione).**
+L'approvazione dice che un sito è servito una volta, non chi c'è dietro: newruntime.com e Quanta valevano uguale.
+Il controllo aggiunge a `registry/siti.json` un grado per sito, con i segnali che lo danno (`fiducia`):
+- `piattaforma`: archivi di documenti di ogni tipo (arXiv, GitHub, DOI, Zenodo): conta l'autore, non il sito;
+- `alta`: riconosciuto fuori da Ubik: dominio istituzionale (.gov, .edu, .ac.uk, europa.eu, università), una voce di
+  Wikidata il cui sito ufficiale è quello, purché la voce sia una testata, un editore o un'istituzione (una borsa di
+  criptovalute no; una sezione come science.orf.at prende la voce del dominio), o una fonte approvata negli elenchi di
+  ottobre;
+- `bassa`: un riscrittore (`registry/rewriters.json`) o, dalla scheda che il modello economico scrive dalla home e
+  dalla pagina «chi siamo» (`prompts/site-credibility.txt`, con le prove copiate e ricontrollate), testi ripresi senza
+  dirlo, testi scritti da modelli (anche se curati da una persona), aggregatori; un dominio gratuito o sospetto senza
+  persone né dati legali;
+- `media`: la scheda nomina un editore e persone o dati legali (chi ripubblica o traduce dichiarando la fonte resta
+  `media`: si cita l'originale);
+- `da verificare`: le pagine non dicono chi c'è dietro, o non si leggono.
+Le pagine uguali a quelle di altri siti (impronta del testo) sono un segnale per la scheda, non una prova: il
+comunicato di una procura coincide con i portali che lo riportano. Il grado è il `tier` del giornale: `alta` e `media`
+«approved», `piattaforma` «cited», il resto «probation» (le fonti in prova non si confermano tra loro in una Matrice).
+Un sito nuovo è «in osservazione» nell'anagrafe finché non è controllato. Nessuna esclusione: ogni sito resta raccolto
+e cercabile; i siti `bassa` non entrano nella selezione settimanale del giornale. Si ricontrolla dopo 90 giorni (un
+sito `da verificare` anche quando dà contributi nuovi); `fiducia_solo=REGEX` in `runs/sites.request` ricontrolla i
+siti i cui segnali corrispondono. Primo passaggio, 29 novembre: 1.967 siti, 811 alta, 579 media, 441 da verificare,
+118 bassa, 18 piattaforme; tre passate, circa 0,39 $. Taratura a mano sui 69 siti dell'ultimo giro del laboratorio:
+circa nove su dieci d'accordo; corretti dopo la taratura ORF, Unisinos, newruntime.com. Restano errori noti: un
+editore predatorio con voce Wikidata (SCIRP) risulta `alta`; i siti di aziende (kucoin.com) risultano `media`, con
+l'interesse dichiarato nella scheda.
 Le pagine buone di ogni nodo sono conservate in `corpus/targeted/NODO/pagine/` (`tools/archive_node.py`).
 
 ### 4.6 Autori e loro canali (`tools/authors.py`, `tools/author_channels.py`, ogni giorno)
@@ -562,6 +589,21 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
 4. `build2.py` numera le fonti nell'ordine di citazione, ritrova ogni passaggio e citazione parola per parola, esegue
    `check()`, prepara le card a latere (gli altri contributi del nodo, una card ciascuno, ordinati per il punteggio del
    giudizio, senza le copie delle fonti citate) e scrive `nodo2.json`. Si pubblica solo con zero problemi.
+   **Il margine con la pipeline delle Matrici (29 novembre, decisione della redazione: un solo modello per il feed e
+   per i nodi).** Le 622 card del laboratorio, tutte con punteggio tra 5 e 10, mescolavano la stessa notizia ripetuta
+   da decine di testate e pagine marginali. Ora `tools/node_margin.py` (workflow `node-margin.yml`, `runs/margine.request`)
+   passa i contributi alla stessa pipeline del giornale, `ingestion/ubik_daily5`, con i moduli come sottotemi
+   (`reports/nodi/NODO/margine/config.json`: il tema, un perimetro in inglese per modulo, la regola di assegnazione, le
+   parole comuni a tutto il nodo che non provano lo stesso evento, come Lean e OpenAI; senza il file il giornale non
+   cambia, impronta del prompt compresa). `prepare` mette tra i pezzi anche le pagine citate nel testo, con il tier dal
+   grado del sito; la pipeline scrive le note, accorpa le fonti sullo stesso fatto, una card per fatto distinto;
+   `levels` divide ogni modulo in tre livelli: **in evidenza** (al più 8: gruppi senza pagine citate e card sul modulo,
+   prima il punteggio del giudizio più il grado, al più due per sito e tre per tipo; sono anche la lista di lettura di
+   Claude per il testo), **per tema** (gli altri gruppi; quelli che contengono una pagina citata sono già coperti dal
+   testo), **altri** (al più 12 card), più **riserva** e **archivio** (siti `bassa`, copie delle pagine citate, pagine
+   solo in parte sul modulo): non mostrati, conservati, contati nella pagina. Un pezzo sta nel modulo più specifico tra
+   quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (31 gruppi),
+   195 di riserva, 55 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
 5. `gen_page2.py` scrive `reports/nodi/NODO/nodo.html`; la pagina si guarda a schermo (desktop e telefono) e si
    pubblica come artefatto.
 
@@ -628,7 +670,10 @@ L'elenco unico di Ubik. Aggiornato il 28 novembre.
    trasversali (`tools/node_languages.py`, frazioni di centesimo).
 2. Le parti come ancore: i canali ufficiali delle istituzioni del campo seguiti ogni giorno.
 3. Termini GitHub ricavati da persone e progetti chiave.
-4. Controllo di credibilità di autori e siti (il caso Nielsen; aggregatori nelle card a latere).
+4. Fatto il 29 novembre per i siti (4.5) e il margine dei nodi (7.2). Restano: gli autori (il caso Nielsen); un elenco
+   degli editori predatori (SCIRP ha voce Wikidata e risulta «alta»); il grado degli autori per le pagine delle
+   piattaforme; i moduli stessi come Matrici con card differenti (idea della redazione, più complessa: un modulo è più
+   lungo e vario di una Matrice); il voto dei lettori sulle card in evidenza.
 5. Le reazioni nominate dalle testate chiuse ai programmi: cercarle in fonti leggibili (comunicati, blog degli autori,
    agenzie); la storia prima del 2026 come sotto-domanda del laboratorio.
 6. Misurare nel bilancio i minuti di GitHub e il costo di ogni passo (Exa, Tavily, OpenRouter).
