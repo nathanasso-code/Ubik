@@ -17,7 +17,7 @@ from pathlib import Path
 
 from ingestion import ubik_daily2 as v2
 from ingestion.ubik_extraction_pilot import call
-from ingestion.ubik_matrix import CSS, data_it
+from ingestion.ubik_matrix import CSS, LANG, data_it
 from ingestion.ubik_ukraine_v51_judge import DEEPSEEK
 from ingestion.ubik_v6_editorial import PERIMETER, norm, parse_json
 
@@ -130,7 +130,11 @@ def main(selection_path, out_dir):
 
 # The Matrice and the single card as components (29 November 2026): the newspaper's page and the margin of the nodes
 # (reports/nodi/NODE/chat/gen_page2.py in the corpus repository) draw them with the same code and the same style.
-MX_CSS = """
+MX_CSS = """.cites{display:grid;gap:6px;border-top:1px solid var(--rule);padding-top:10px;margin-top:8px}
+.cites .cl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cite{display:grid;gap:1px}.cite .cm{font-family:var(--mono);font-size:12px;color:var(--muted)}.cite a{color:var(--ink);overflow-wrap:anywhere}
+details.check{margin-top:8px}details.check>summary{cursor:pointer;font-size:13px;color:var(--muted);padding:6px 0}
+
 .feed{display:grid;gap:14px}
 .mx{background:var(--sheet);border:1px solid var(--rule);border-left:5px solid var(--mark)}
 .mx.weak{border-left-color:var(--rule)}
@@ -175,17 +179,29 @@ def matrice_html(m, keep, items, e=html.escape, extra_meta=""):
              f'<span class="meta">{e(meta)}{extra_meta}</span>'
              f'<span class="ttl">{e(m["title"])}</span><span class="ess">{e(m.get("essence", ""))}</span>'
              '<span class="open">Apri la Matrice</span></summary><div class="in">']
+    # 29 November (the editors): the format of the Esploratore, the newspaper's current view: one synthesis per card
+    # and under it the list of its sources (outlet, date, language, original title); each source's own summary and
+    # quote only when the reader opens the check
     k = 0
     for c in m["cards"]:
-        srcs = []
+        lines, checks = [], []
         for i in c["items"]:
             k += 1
-            body = "" if c.get("text") else f'<p>{e(keep[i].get("summary", ""))}</p>'
-            srcs.append(v2.card(i, keep[i], items, e, k).replace("<p>" + e(keep[i].get("summary", "")) + "</p>", body))
+            it = items[i]
+            meta = " · ".join(x for x in (it.get("publisher") or it["source_id"], data_it((it.get("published") or "")[:10]),
+                                          LANG.get(it.get("language"), it.get("language") or ""),
+                                          "testo parziale" if it.get("text_partial") else "",
+                                          v2.GRADE.get(it.get("grado"), "") if it.get("grado") else "",
+                                          "citata nel testo" if it.get("nel_testo") else "") if x)
+            lines.append(f'<div class="cite"><span class="cm">N{k} · {e(meta)}</span><a href="{e(it["url"])}">{e(it.get("title") or it["url"])}</a></div>')
+            checks.append(v2.card(i, keep[i], items, e, k))
+        text = c.get("text") or keep[c["items"][0]].get("summary", "")
+        label = "Fonte" if len(c["items"]) == 1 else f"Fonti ({len(c['items'])})"
         parts.append(f'<div class="cd3"><span class="ct">{e(c.get("title", ""))}</span>'
-                     + (f'<span class="cx">{e(c["text"])}</span>' if c.get("text") else "")
+                     + (f'<span class="cx">{e(text)}</span>' if text else "")
                      + (f'<span class="cx add">{e(c["adds_text"])}</span>' if c.get("adds_text") else "")
-                     + f'<div class="src3">{"".join(srcs)}</div></div>')
+                     + f'<div class="cites"><span class="cl">{label}</span>{"".join(lines)}</div>'
+                     + f'<details class="check"><summary>Sintesi e citazione di ogni fonte</summary><div class="src3">{"".join(checks)}</div></details></div>')
     parts.append("</div></details>")
     return "\n".join(parts)
 
