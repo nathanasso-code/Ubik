@@ -623,7 +623,27 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    criteri e propone `testo`, `coperto` o `margine`; Claude legge per intero le fonti proposte per il testo e le scrive
    con la regola di fedeltà; la redazione può sempre spostare una Matrice o una fonte con `margine/redazione.json`
    (`{"testo": [...], "margine": [...]}`), che vince sulle proposte. In `runs/margine.request`: `confronta` (dopo note
-   e accorpamenti) o `solo_confronto` (senza rifarli). Un pezzo sta nel modulo più specifico tra
+   e accorpamenti) o `solo_confronto` (senza rifarli); `confronta_tutti` confronta ogni fonte del margine, non solo
+   quelle in evidenza, a blocchi di venti, tenendo le risposte già date (`confronta_ricalcola` le rifà). Al più tre
+   proposte per il testo per modulo (prima le contrarie, poi i fatti riportati da più testate credibili, poi i
+   documenti primari, poi gli esperti); le altre restano `candidata`.
+   **Annotazioni e pesi (29 novembre, redazione: «tutte le fonti acquisite vengano annotate affinché sia possibile
+   modificare i pesi a posteriori»).** Ogni fonte del margine porta in `margine/margine.json` (`pezzi`) tutte le sue
+   annotazioni: punteggio e criteri del giudice (prove proprie, novità per il nodo, argomenta contro, fonti primarie,
+   autore competente), tipo secondo il giudice e secondo la nota, se è derivata, grado del sito, lingua, temi del
+   modulo, citazione verificata, modulo di appartenenza, esito del confronto con il testo; `margine/annotazioni.json`
+   tiene per fonte l'esito del confronto (aggiunge, nel testo, non pertinente, citata nel testo) e la proposta. I pesi
+   stanno nel `config.json` del nodo, alla voce `pesi` (giudice, grado, sul modulo, testate, esito del confronto,
+   criteri del giudice; i valori di partenza in `DEFAULT_WEIGHTS` di `tools/node_margin.py`, con l'esito e i criteri a
+   zero): cambiarli e rifare `levels` riordina il margine senza chiamare modelli. Prima passata sul laboratorio: 717
+   fonti annotate su 784 (le restanti, che non comparivano in nessun modulo, nella seconda), 0,024 $.
+   **Le fonti proposte, lette e scritte (29 novembre, sera).** Delle 19 proposte 18 sono entrate nel testo dei moduli
+   (Epoch AI, lo studio con Gemini e il problema 707 in «Che cosa è successo»; il repository di DeepMind in «Il caso
+   Riemann»; il controllo dei banchi di prova Lean, le note sui file Lean di DeepMind e First Proof in «Le
+   dimostrazioni reggono?»; Wolfram, Seewoo Lee e Tao all'Observer in «Capire o dimostrare?»; Meng, l'AHM sui dottorati
+   e il summit di Harvard in «Chi forma i matematici»; i due documenti di OpenAI in «Chi decide le regole»; gli esperti
+   di formalizzazione, la lettera di Gualtieri e la tavola rotonda dell'ICM in «Evoluzione o regressione?»); una resta
+   a margine. `margine/lette.json` dice dove è entrata ciascuna e perché quella no. Un pezzo sta nel modulo più specifico tra
    quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (54 in evidenza, 77 altre, 18 gruppi per tema; 31 gruppi in tutto),
    172 di riserva, 58 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
 5. `gen_page2.py` scrive `reports/nodi/NODO/nodo.html`; la pagina si guarda a schermo (desktop e telefono) e si
