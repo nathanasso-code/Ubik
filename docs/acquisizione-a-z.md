@@ -606,7 +606,24 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    componenti del giornale, `matrice_html`, `single_html` e `component_css` in `ingestion/ubik_daily3.py` (le pagine
    del giornale restano identiche byte per byte, provato su due sottotemi del 16 novembre); la card della fonte mostra
    il grado del sito e se il testo la cita, quando il pezzo li porta. Una Matrice riunisce più fonti sullo stesso
-   fatto; una fonte sola è una card, come nelle «Altre notizie» del giornale. Un pezzo sta nel modulo più specifico tra
+   fatto; una fonte sola è una card, come nelle «Altre notizie» del giornale (redazione, 29 novembre: le fonti singole
+   restano card, non diventano Matrici). Il formato della Matrice è quello dell'Esploratore, la vista attuale del
+   giornale: in ogni card una sola sintesi e sotto l'elenco delle fonti (testata, data, lingua, titolo originale,
+   grado); la sintesi e la citazione di ogni fonte solo aprendo «Sintesi e citazione di ogni fonte». Vale per il
+   giornale e per i nodi, perché il componente è lo stesso.
+   **Testo o margine (29 novembre, criteri concordati con la redazione; `tools/node_margin.py compare`,
+   `prompts/node-margin-compare.txt`, `margine/proposte.json`).** Una Matrice o una fonte entra nel testo di un modulo
+   solo se: (1) aggiunge ciò che il testo non ha e la domanda del modulo richiede (un fatto, una posizione o una voce,
+   soprattutto contraria, un documento primario, una misura); se il testo ha già il fatto, conta solo che citi la fonte
+   migliore; (2) viene da una fonte credibile (grado alto o medio, o un archivio aperto con autore competente; una
+   fonte di grado basso solo se è l'oggetto della notizia); (3) si può verificare parola per parola. Peso: un fatto
+   riportato da più testate indipendenti merita il testo; una fonte singola solo se primaria, esperta o contraria. Il
+   resto sta a margine. Il modello economico confronta ogni candidato in evidenza con il testo del modulo (una chiamata
+   per modulo; la frase del testo e il passo del candidato sono ricopiati e ritrovati dal codice); il codice applica i
+   criteri e propone `testo`, `coperto` o `margine`; Claude legge per intero le fonti proposte per il testo e le scrive
+   con la regola di fedeltà; la redazione può sempre spostare una Matrice o una fonte con `margine/redazione.json`
+   (`{"testo": [...], "margine": [...]}`), che vince sulle proposte. In `runs/margine.request`: `confronta` (dopo note
+   e accorpamenti) o `solo_confronto` (senza rifarli). Un pezzo sta nel modulo più specifico tra
    quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (54 in evidenza, 77 altre, 18 gruppi per tema; 31 gruppi in tutto),
    172 di riserva, 58 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
 5. `gen_page2.py` scrive `reports/nodi/NODO/nodo.html`; la pagina si guarda a schermo (desktop e telefono) e si
@@ -677,7 +694,11 @@ L'elenco unico di Ubik. Aggiornato il 28 novembre.
 3. Termini GitHub ricavati da persone e progetti chiave.
 4. Fatto il 29 novembre per i siti (4.5) e il margine dei nodi (7.2). Restano: gli autori (il caso Nielsen); un elenco
    degli editori predatori (SCIRP ha voce Wikidata e risulta «alta»); il grado degli autori per le pagine delle
-   piattaforme; il voto dei lettori sulle Matrici in evidenza. (Messa da parte il 29 novembre: i moduli come Matrici,
+   piattaforme; il voto dei lettori sulle Matrici in evidenza. Da affrontare (redazione, 29 novembre): nel nodo una
+   Matrice documenta un passaggio, con un rapporto uno a uno tra affermazione e fonte, mentre nel giornale una Matrice
+   può essere articolata in più card su aspetti diversi; non tutte le Matrici del giornale sarebbero così usabili nei
+   nodi, e il nodo non offrirebbe Matrici articolate. (Misura: le Matrici del laboratorio hanno una card in 37 casi su
+   53, quelle del giornale del 16 novembre in 33 su 39: la pipeline è la stessa.) (Messa da parte il 29 novembre: i moduli come Matrici,
    troppo diversi per lunghezza e varietà. Idea prematura, da verificare: i moduli come contributi interni di Ubik, come
    lo sarebbero i post degli utenti, nel feed con titolo, testo espandibile e rimando al nodo.)
 5. Le reazioni nominate dalle testate chiuse ai programmi: cercarle in fonti leggibili (comunicati, blog degli autori,
