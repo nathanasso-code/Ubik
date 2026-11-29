@@ -602,8 +602,8 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    Claude per il testo), **per tema** (gli altri gruppi; quelli che contengono una pagina citata sono già coperti dal
    testo), **altri** (al più 12 card), più **riserva** e **archivio** (siti `bassa`, copie delle pagine citate, pagine
    solo in parte sul modulo): non mostrati, conservati, contati nella pagina. Un pezzo sta nel modulo più specifico tra
-   quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (31 gruppi),
-   195 di riserva, 55 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
+   quelli su cui verte; un gruppo compare una volta sola. Primo risultato: 771 pezzi, 149 card mostrate (54 in evidenza, 77 altre, 18 gruppi per tema; 31 gruppi in tutto),
+   172 di riserva, 58 in archivio; circa 0,25 $ in due passate (le note si pagano una volta).
 5. `gen_page2.py` scrive `reports/nodi/NODO/nodo.html`; la pagina si guarda a schermo (desktop e telefono) e si
    pubblica come artefatto.
 
