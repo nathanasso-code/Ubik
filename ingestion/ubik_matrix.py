@@ -488,7 +488,8 @@ def data_it(d):
 
 
 TAG = {"confronto": "t-cmp", "documento": "t-fact", "fatto": "t-fact", "posizioni": "t-pos", "dato": "t-data", "inchiesta": "t-inq"}
-LANG = {"it": "italiano", "en": "inglese", "de": "tedesco", "fr": "francese", "es": "spagnolo"}
+LANG = {"it": "italiano", "en": "inglese", "de": "tedesco", "fr": "francese", "es": "spagnolo", "pt": "portoghese",
+        "zh": "cinese", "ja": "giapponese", "ko": "coreano", "ru": "russo", "ar": "arabo", "uk": "ucraino", "pl": "polacco"}
 
 
 def score(page):

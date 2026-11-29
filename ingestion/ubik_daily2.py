@@ -157,13 +157,21 @@ KIND = {"cronaca": "Cronaca", "reazione": "Reazione", "analisi": "Analisi", "com
         "rassegna": "Rassegna", "altro": "Notizia"}
 
 
+# The site's credibility grade (tools/sites.py fiducia in the corpus repository), shown when the item carries it.
+GRADE = {"alta": "fonte riconosciuta", "media": "editore identificato", "bassa": "credibilità bassa",
+         "da verificare": "chi pubblica non è chiaro", "piattaforma": "archivio aperto: conta l'autore",
+         "non controllato": "sito non ancora controllato"}
+
+
 def card(iid, n, items, e, k=None):
     it = items[iid]
     num = f"<b>N{k}</b>" if k else ""
+    grade = f' · <span class="gr gr-{it["grado"].replace(" ", "")}">{e(GRADE.get(it["grado"], it["grado"]))}</span>' if it.get("grado") else ""
+    intext = " · citata nel testo" if it.get("nel_testo") else ""
     return (f'<div class="sc"><div class="sh">{num}<span class="kd">{e(KIND.get(n.get("kind"), "Notizia"))}</span>'
             f'<a href="{e(it["url"])}">{e(it.get("publisher") or it["source_id"])}</a>'
-            f'<span class="when">{e(data_it((it.get("published") or "")[:10]))} · {e(LANG.get(it["language"], it["language"]))}'
-            f'{" · testo parziale" if it.get("text_partial") else ""}</span></div>'
+            f'<span class="when">{e(" · ".join(x for x in (data_it((it.get("published") or "")[:10]), LANG.get(it["language"], it["language"])) if x))}'
+            f'{" · testo parziale" if it.get("text_partial") else ""}{grade}{intext}</span></div>'
             f'<div class="ot">«{e(it.get("title") or "")}»</div><p>{e(n.get("summary", ""))}</p>{quote(n, e)}</div>')
 
 

@@ -128,9 +128,9 @@ def main(selection_path, out_dir):
     print(json.dumps({"summary": out["summary"], "cost": out["cost"]}))
 
 
-def render(out, keep, items):
-    e = html.escape
-    css = CSS.read_text() + """
+# The Matrice and the single card as components (29 November 2026): the newspaper's page and the margin of the nodes
+# (reports/nodi/NODE/chat/gen_page2.py in the corpus repository) draw them with the same code and the same style.
+MX_CSS = """
 .feed{display:grid;gap:14px}
 .mx{background:var(--sheet);border:1px solid var(--rule);border-left:5px solid var(--mark)}
 .mx.weak{border-left-color:var(--rule)}
@@ -155,6 +155,49 @@ def render(out, keep, items):
 .sc p{font-size:15px}
 .single{background:var(--sheet);border:1px solid var(--rule);padding:12px 16px}
 """
+
+
+def component_css():
+    """The style of the two components for a page that has its own (a node): MX_CSS, the quote and date rules of the
+    shared sheet, the fold of the pieces only partly on the topic, the grade of the site."""
+    rules = [r for r in CSS.read_text().splitlines() if r.startswith(("blockquote", ".when"))]
+    return (MX_CSS + "\n".join(rules) + "\n.side>summary{cursor:pointer;font-family:var(--display);font-weight:600;color:var(--mark);"
+            "padding:10px 0}.side .feed{margin-top:8px}\n.gr-bassa{color:var(--inq)}\n")
+
+
+def matrice_html(m, keep, items, e=html.escape, extra_meta=""):
+    """One Matrice: meta, title, essence, and inside the cards with their sources. extra_meta is appended to the meta
+    line (a node marks a Matrice the text already covers)."""
+    no = len(m["origins"])
+    meta = " · ".join(x for x in (data_it(m["date"]), f"{len(m['cards'])} card", f"{len(m['items'])} articoli",
+                                  f"{no} {'testata' if no == 1 else 'testate'}") if x)
+    parts = [f'<details class="mx{"" if m["strong"] else " weak"}"><summary>'
+             f'<span class="meta">{e(meta)}{extra_meta}</span>'
+             f'<span class="ttl">{e(m["title"])}</span><span class="ess">{e(m.get("essence", ""))}</span>'
+             '<span class="open">Apri la Matrice</span></summary><div class="in">']
+    k = 0
+    for c in m["cards"]:
+        srcs = []
+        for i in c["items"]:
+            k += 1
+            body = "" if c.get("text") else f'<p>{e(keep[i].get("summary", ""))}</p>'
+            srcs.append(v2.card(i, keep[i], items, e, k).replace("<p>" + e(keep[i].get("summary", "")) + "</p>", body))
+        parts.append(f'<div class="cd3"><span class="ct">{e(c.get("title", ""))}</span>'
+                     + (f'<span class="cx">{e(c["text"])}</span>' if c.get("text") else "")
+                     + (f'<span class="cx add">{e(c["adds_text"])}</span>' if c.get("adds_text") else "")
+                     + f'<div class="src3">{"".join(srcs)}</div></div>')
+    parts.append("</div></details>")
+    return "\n".join(parts)
+
+
+def single_html(i, keep, items, e=html.escape):
+    """A piece no other source accompanies: one card."""
+    return f'<div class="single">{v2.card(i, keep[i], items, e)}</div>'
+
+
+def render(out, keep, items):
+    e = html.escape
+    css = CSS.read_text() + MX_CSS
     w, s = out.get("window") or ["", ""], out["summary"]
     parts = ["<title>Ubik attualità</title>", '<meta name="claude:viewport-fit-sides" content="cover">',
              '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">',
@@ -167,25 +210,9 @@ def render(out, keep, items):
              f'dalle Matrici proposte. Sotto, {s["singles"]} notizie senza compagni.</p></div>', "</header>",
              '<section id="matrici"><h2>Le Matrici</h2><div class="feed">']
     for m in out["matrici"]:
-        no = len(m["origins"])
-        parts.append(f'<details class="mx{"" if m["strong"] else " weak"}"><summary>'
-                     f'<span class="meta">{e(data_it(m["date"]))} · {len(m["cards"])} card · {len(m["items"])} articoli · {no} {"testata" if no == 1 else "testate"}</span>'
-                     f'<span class="ttl">{e(m["title"])}</span><span class="ess">{e(m.get("essence", ""))}</span>'
-                     '<span class="open">Apri la Matrice</span></summary><div class="in">')
-        k = 0
-        for c in m["cards"]:
-            srcs = []
-            for i in c["items"]:
-                k += 1
-                body = "" if c.get("text") else f'<p>{e(keep[i].get("summary", ""))}</p>'
-                srcs.append(v2.card(i, keep[i], items, e, k).replace("<p>" + e(keep[i].get("summary", "")) + "</p>", body))
-            parts.append(f'<div class="cd3"><span class="ct">{e(c.get("title", ""))}</span>'
-                         + (f'<span class="cx">{e(c["text"])}</span>' if c.get("text") else "")
-                         + (f'<span class="cx add">{e(c["adds_text"])}</span>' if c.get("adds_text") else "")
-                         + f'<div class="src3">{"".join(srcs)}</div></div>')
-        parts.append("</div></details>")
+        parts.append(matrice_html(m, keep, items, e))
     parts.append('</div></section><section id="notizie"><h2>Altre notizie</h2><div class="feed">')
-    parts += [f'<div class="single">{v2.card(i, keep[i], items, e)}</div>' for i in out["singles"][:80]]
+    parts += [single_html(i, keep, items, e) for i in out["singles"][:80]]
     parts.append(f'</div></section><section class="method"><p>Prototipo v3: note per articolo (riusate), raggruppamento, verifica per Matrice e titoli '
                  f'con DeepSeek; controlli nel codice. Costo di questo giro {out.get("total_cost_usd", 0):.3f} $.</p></section></div>')
     return "\n".join(parts)
