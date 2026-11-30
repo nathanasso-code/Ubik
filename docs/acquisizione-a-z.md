@@ -915,9 +915,11 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
    agenzie); la storia prima del 2026 come sotto-domanda del laboratorio.
 6. Misurare nel bilancio i minuti di GitHub e il costo di ogni passo (Exa, Tavily, OpenRouter).
 7. Leggere i termini di Exa sulla conservazione dei risultati.
-7a. Segnare dnyuz.com come copia nel controllo di credibilità; nel prossimo giro della catena i tre pezzi di Nature
-    (l'articolo sull'ipotesi di Riemann, la notizia su Navier-Stokes, l'editoriale sull'attribuzione). Le pagine
-    rifiutate nel margine del nodo come «non lette» (titolo, testata, link). Gli accessi ufficiali delle testate ai
+7a. Segnare dnyuz.com come copia nel controllo di credibilità. I tre pezzi di Nature: la notizia su Navier-Stokes e
+    l'editoriale sull'attribuzione rifiutati dal sito (406) nel giro del 30 novembre; al prossimo giro della catena le
+    ricerche dei titoli dell'editoriale e dell'articolo sull'ipotesi di Riemann (`ricerche-rifiutate.json`, rivedute a
+    mano). Le pagine rifiutate nel margine del nodo come «non lette» (titolo, testata, link: nel prototipo del modulo ci
+    sono già). Gli accessi ufficiali delle testate ai
     programmi (il Guardian ha un'interfaccia pubblica): verificare le condizioni. I link delle newsletter attraverso i
     tracciatori dei mittenti, perché contino nella diffusione. Mastodon come via di scoperta dei link (oggi conta solo
     per diffusione). Le corsie nel giornale (6.4), con la redazione. I post social nei nodi: oggi entrano solo se
@@ -933,6 +935,11 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
 12. Il formato a moduli in tre parti sugli altri nodi, quando la redazione lo considera pronto; l'accorpamento dei
     moduli della delega (rinviato). Il testo come reportage con la regola del 30 novembre (7.2) sugli altri moduli del
     nodo della matematica, dopo l'approvazione della redazione; il controllo di `reportage.py` nel codice comune dei nodi.
+12a. Il prototipo del modulo (7.2, `modulo-navier-stokes.html`): la redazione sceglie tra i due scheletri (Albero, A
+    confronto) e indica che cosa cambiare; le modifiche si fanno con il materiale già raccolto, senza nuovi giri. Poi il
+    formato sugli altri moduli: la sintesi breve, le `VERSIONI` dei punti contesi, le voci. Una regola per scegliere i
+    post social da mostrare tra le voci (pertinenza al modulo, nessun errore di fatto; oggi a mano, `SOCIAL_OUT`). La
+    regola su che cosa entra nel testo (7.2), da approvare.
 13. Il controllo di aderenza frase per frase anche per il testo scritto in chat.
 14. Un nodo nuovo con la strada del laboratorio, misurato contro Wikipedia con i costi.
 15. Il modello dei dati del sito e un prototipo in sola lettura (`docs/modello-dati.md`).
@@ -947,6 +954,11 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 30 novembre, sera: le copie si contano e non si scartano (nei nodi si apre la migliore, le altre ne alzano la
+  diffusione; nel giornale restano tutte); il giudice apre tutte le pagine tenute finché il budget basta, le corsie
+  decidono solo quando non basta (6.4); l'archivio conserva i link delle pagine; il modulo ha tre viste parallele,
+  Breve, Approfondita e Scheletro, e lo scheletro si prova in due versioni, ancorato ai paragrafi del testo e con le voci
+  opposte a confronto (7.2).
 - 30 novembre: nei testi dei nodi una regola unica contro il plagio, senza eccezioni (7.2): riscrivere sempre e
   attribuire, tetti fissi per fonte (80 parole per le secondarie, 150 per le primarie), voce propria del modello fino a
   un quarto; nella selezione delle fonti tre corsie separate (autorevoli 45%, diffuse 30%, outsider 25%) con credibilità
