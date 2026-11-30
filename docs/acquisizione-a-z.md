@@ -674,6 +674,30 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    Scientific American dal 32% al 16% del modulo, 82 parole pubbliche su 825; fonti da 11 a 14, come nel modulo
    attuale (recuperate la cronologia di Cambridge, le critiche sottoscritte da più di 8.000 ricercatori secondo
    Retraction Watch, il gruppo consultivo di OpenAI di cui fa parte De Lellis); zero problemi.
+   **Tetti fissi per fonte (30 novembre; redazione).** Una quota del modulo cresce con il modulo: in un modulo lungo
+   un quarto è un articolo intero. I tetti diventano assoluti, per fonte (`reportage.py`): al più 60 parole del modulo
+   poggiano su una fonte secondaria (stampa, analisi, opinione) e 150 su una primaria (una frase con più note conta in
+   parti uguali); una citazione diretta per fonte secondaria (le sue interviste sono lavoro suo), due per una primaria,
+   di al più 30 parole; in pubblico, per fonte, al più due passi e 40 parole, voci in evidenza comprese (l'«estratto
+   molto breve» dell'art. 43-bis della legge sul diritto d'autore: non deve dispensare dal leggere l'originale). Un
+   passo che nomina un'altra fonte del modulo la riprende e non la alleggerisce: il codice lo segnala e il fatto si cita
+   dall'originale. Una fonte letta in una copia si nomina senza collegare la copia (`"url": ""` nella scheda).
+   **Le due strade messe alla prova** sul modulo Navier-Stokes. Con i tetti fissi la seconda versione aveva cinque
+   fonti oltre il tetto e 391 parole su 1.396 di troppo: accorciando e basta se ne sarebbe perso più di un quarto.
+   Prima strada, le fonti già acquisite dal nodo sugli stessi fatti (NPR, ABC, Der Standard, il comunicato e le regole
+   del Clay Institute, la versione dei contatti nel resoconto di OpenAI): l'eccesso scende a 129 parole, e due errori
+   vengono corretti (il Clay Institute «tace», mentre l'11 settembre aveva pubblicato un comunicato; la versione di
+   OpenAI «manca», mentre stava nel suo resoconto). Poi la catena sulle lacune rimaste (scout del 30 novembre, 8
+   ricerche scritte da Claude in `scout.json`, via dei motori: il primo tentativo sulla via «web», cioè Bing, non ha
+   portato nulla): 80 pagine giudicate, 12 buone; entrano RTVE con Córdoba, COPE con Martínez-Zoroa, l'Unione Matematica
+   Italiana, la versione di Bubeck al New York Times (letta in una copia di dnyuz.com, approvata in automatico lo stesso
+   giorno: da segnare come copia nel controllo di credibilità) e l'annuncio di Cao-Labora e Chen, un risultato costruito
+   sulla dimostrazione di OpenAI. Costo circa 0,4 $ (Exa 35 ricerche, circa 0,25; Tavily 6 crediti del piano; modelli
+   0,03; minuti di GitHub). Seconda strada, accorciare ciò che restava oltre il tetto: di Scientific American restano la
+   conclusione degli esperti e la frase di De Lellis (da 225 a 54 parole). Lo sfondo del modello scende al 7% (la frase
+   su Leray, giudicata dubbia dal modello economico, è tolta). Risultato: 59 frasi, 1.445 parole, 23 fonti (erano 14),
+   nessuna oltre il tetto, zero problemi. Restano da cercare: un'analisi del metodo indipendente da Scientific
+   American, la conferma di Fefferman che RTVE riporta, il New York Times nell'originale.
    **Chi sceglie le fonti del testo (idea della redazione, 29 novembre).** Dopo la scrematura già stabilita (giudice,
    Matrici, confronto con il testo), Claude decide quali fonti entrano nel testo secondo il contributo che portano,
    leggendo quelle proposte e, per ogni fatto, la fonte migliore della sua Matrice; ogni scelta è registrata con il
