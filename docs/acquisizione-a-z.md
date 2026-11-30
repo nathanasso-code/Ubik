@@ -476,6 +476,14 @@ solo i motori: 102 sarebbero stati scartati (il postmortem di de Moura, «FLT: A
 Buzzard, lo Stacks Project, il resoconto del Riemann-Projekt). Ora contano come trovati cercando il caso; restano le
 esclusioni di piattaforme, post, pagine di servizio e home, e ogni pagina che passa è letta dal giudice. Sui nodi di
 prova (fair use, weight space, Maidan) la classifica e le scelte della redazione non cambiano.
+La credibilità della testata (30 novembre, redazione: l'articolo di Nature sull'ipotesi di Riemann, collegato da due
+fonti del nodo, era 164° su 1.588 e non è mai stato aperto). I segnali sopra leggono solo indirizzo e titolo, così
+Nature, il Guardian e un blog pesavano allo stesso modo. Ora conta chi sta dietro il sito (`tools/sites.py grades`):
+il grado del registro dei siti, e per i siti fuori dal registro i segnali che non chiedono un modello (dominio
+istituzionale, elenchi di ottobre, piattaforme, riscrittori, una voce di Wikidata come testata o istituzione,
+conservata in `registry/testate.json` e richiesta di nuovo dopo 90 giorni): alta +1,5, media +0,5, bassa -1,5. Una
+pagina collegata da più fonti del nodo pesa di più (+0,5 per ogni fonte oltre la prima, fino a +1,5). L'articolo di
+Nature sale al 92° posto.
 
 **Secondo livello, il giudizio** (`tools/judge_candidates.py`, `prompts/judge-node.txt`). Gira nello stesso giro dello scout, così
 vede anche le pagine trovate solo dai motori (che non si conservano). Per i primi `k=` della classifica apre la pagina, ne prende le prime 1.400 parole e chiede a DeepSeek V4.1 Flash (circa 0,0003 $ a pagina): è pertinente? che tipo di pagina? è
@@ -485,8 +493,19 @@ proprie 2,5, novità 2, argomenti contro 1, autore 1, fonti primarie 0,5, più i
 competenti a 0,8 come i resoconti dal 27 novembre; una pagina derivata perde 2,5). Le copie dello stesso documento e
 le riprese di una stessa voce si riconoscono (fasce «copia» e «ripresa»).
 
-Tre fasce: **contributo** (punteggio da 5), **copertura** (pertinente, da 3 a 5: non serve al nodo, serve alle Matrici e
-alle card), **scarto**.
+Quattro fasce: **contributo** (punteggio da 5), **copertura** (pertinente, da 3 a 5: non serve al nodo, serve alle
+Matrici e alle card), **scarto**, e dal 30 novembre **da leggere**: le pagine che il sito ha rifiutato al programma
+(pagamento, blocco dei programmi, robots.txt, riserva TDM: 402, 403, 406, 451). Prima finivano tra gli scarti senza che
+nessuno se ne accorgesse: sul nodo della matematica erano 163, tra cui il Guardian, il New York Times, Le Monde, El País,
+Euronews e Nature. Diventano una lista per la redazione, le più credibili e meglio classificate prima
+(`python tools/judge_candidates.py da_leggere NODO`, `reports/scout/NODO/da-leggere.json`); nulla aggira il rifiuto. Le
+pagine con un errore passeggero (429, 502, 503, 504) si riprovano al giro successivo.
+
+**Le pagine in attesa** (30 novembre). Le pagine dei motori si possono leggere solo durante l'esecuzione (i loro
+risultati non si conservano), quindi riempivano ogni `k=` e le pagine in attesa dai giri precedenti non venivano mai
+raggiunte: sul nodo della matematica 56 pagine tenute dal primo livello e mai aperte, tra cui Nature, Quanta, il
+Guardian, Le Monde, gli articoli di Scientific American sull'ipotesi di Riemann e le dichiarazioni di Tao. Ora un
+quarto di `k=` (almeno 10) va prima alle pagine in attesa, nell'ordine della classifica.
 
 **Setaccio**: i link citati dalle pagine «contributo» (solo nel corpo del testo) diventano i candidati del giro
 successivo, in ordine di quante pagine buone li citano, fino a 250 per giro. Si ferma quando un giro non trova nulla. Nelle catene il giudizio fa un giro solo (`rounds=1`):
@@ -661,43 +680,47 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    parole) e la pagina di prova ha l'interruttore «Mostra la provenienza». Prova su «La disputa su Navier-Stokes»
    (`reportage_ns.py`, `reports/nodi/ia-matematica/reportage-navier-stokes.html`): 49 frasi, 45% attribuzioni dalle
    fonti, 42% contesto dalle fonti, 6% sfondo del modello, 8% voce dell'autore; zero problemi.
-   **Plagio e citazione (29 novembre, sera; redazione).** La prima versione poggiava per un terzo su un solo articolo
-   (Scientific American) e ne mostrava in pubblico, parola per parola, più di metà (467 parole su 825). Due tetti,
-   controllati da `reportage.py`: nessuna fonte secondaria (stampa, analisi: chi racconta la vicenda, non chi la fa)
-   oltre un quarto delle parole del modulo, mentre le fonti primarie (le parti, i documenti, gli studi, le istituzioni)
-   sono libere; i passi mostrati in pubblico, per ogni fonte, al più 100 parole e un decimo del suo testo, voci in
-   evidenza comprese, mentre i passi completi restano nel registro interno (`traccia-<modulo>.json`, `per_fonte`, nel
-   repository privato). Un fatto riportato da molte testate si cita dalla fonte primaria o dalla Matrice che le
-   riunisce; ciò che è proprio di una testata (le sue interviste, le sue analisi) resta, attribuito in modo esplicito.
-   Se il tetto non basta con una sola fonte a disposizione si provano entrambe le strade (redazione): cercare altre
-   fonti (`da_cercare` nella traccia, per il prossimo giro della catena) e accorciare quella parte. Seconda versione:
-   Scientific American dal 32% al 16% del modulo, 82 parole pubbliche su 825; fonti da 11 a 14, come nel modulo
-   attuale (recuperate la cronologia di Cambridge, le critiche sottoscritte da più di 8.000 ricercatori secondo
-   Retraction Watch, il gruppo consultivo di OpenAI di cui fa parte De Lellis); zero problemi.
-   **Tetti fissi per fonte (30 novembre; redazione).** Una quota del modulo cresce con il modulo: in un modulo lungo
-   un quarto è un articolo intero. I tetti diventano assoluti, per fonte (`reportage.py`): al più 60 parole del modulo
-   poggiano su una fonte secondaria (stampa, analisi, opinione) e 150 su una primaria (una frase con più note conta in
-   parti uguali); una citazione diretta per fonte secondaria (le sue interviste sono lavoro suo), due per una primaria,
-   di al più 30 parole; in pubblico, per fonte, al più due passi e 40 parole, voci in evidenza comprese (l'«estratto
-   molto breve» dell'art. 43-bis della legge sul diritto d'autore: non deve dispensare dal leggere l'originale). Un
-   passo che nomina un'altra fonte del modulo la riprende e non la alleggerisce: il codice lo segnala e il fatto si cita
-   dall'originale. Una fonte letta in una copia si nomina senza collegare la copia (`"url": ""` nella scheda).
-   **Le due strade messe alla prova** sul modulo Navier-Stokes. Con i tetti fissi la seconda versione aveva cinque
-   fonti oltre il tetto e 391 parole su 1.396 di troppo: accorciando e basta se ne sarebbe perso più di un quarto.
-   Prima strada, le fonti già acquisite dal nodo sugli stessi fatti (NPR, ABC, Der Standard, il comunicato e le regole
-   del Clay Institute, la versione dei contatti nel resoconto di OpenAI): l'eccesso scende a 129 parole, e due errori
-   vengono corretti (il Clay Institute «tace», mentre l'11 settembre aveva pubblicato un comunicato; la versione di
-   OpenAI «manca», mentre stava nel suo resoconto). Poi la catena sulle lacune rimaste (scout del 30 novembre, 8
-   ricerche scritte da Claude in `scout.json`, via dei motori: il primo tentativo sulla via «web», cioè Bing, non ha
-   portato nulla): 80 pagine giudicate, 12 buone; entrano RTVE con Córdoba, COPE con Martínez-Zoroa, l'Unione Matematica
-   Italiana, la versione di Bubeck al New York Times (letta in una copia di dnyuz.com, approvata in automatico lo stesso
-   giorno: da segnare come copia nel controllo di credibilità) e l'annuncio di Cao-Labora e Chen, un risultato costruito
-   sulla dimostrazione di OpenAI. Costo circa 0,4 $ (Exa 35 ricerche, circa 0,25; Tavily 6 crediti del piano; modelli
-   0,03; minuti di GitHub). Seconda strada, accorciare ciò che restava oltre il tetto: di Scientific American restano la
-   conclusione degli esperti e la frase di De Lellis (da 225 a 54 parole). Lo sfondo del modello scende al 7% (la frase
-   su Leray, giudicata dubbia dal modello economico, è tolta). Risultato: 59 frasi, 1.445 parole, 23 fonti (erano 14),
-   nessuna oltre il tetto, zero problemi. Restano da cercare: un'analisi del metodo indipendente da Scientific
-   American, la conferma di Fefferman che RTVE riporta, il New York Times nell'originale.
+   **Plagio e citazione: la regola in vigore (decisa con la redazione il 30 novembre, `reportage.py`).** Ciò che viene
+   da una fonte si riscrive sempre con parole e struttura proprie e resta attribuito: la nota su ogni frase, e
+   l'attribuzione anche nel testo («secondo Scientific American») quando l'informazione è propria di quella sola fonte
+   (una sua scoperta, un'analisi, un'intervista). Il confine etico ha due lati: il merito (chi ha trovato
+   un'informazione va riconosciuto: non si riscrive per rendere irriconoscibile la provenienza) e la sostituzione (non
+   si prende tanto da rendere inutile leggere l'originale); i tetti sono una scelta di misura sul secondo. Tetti
+   assoluti per fonte, perché una quota cresce con il modulo (in un modulo lungo un quarto è un articolo intero):
+   - parole del modulo che poggiano su una fonte: al più 80 per una fonte secondaria (stampa, analisi, opinione: chi
+     racconta la vicenda), 150 per una primaria (le parti, i documenti, gli studi, le istituzioni: chi la fa); una
+     frase sostenuta da più fonti indipendenti si divide tra loro, ed è il premio per chi trova conferme;
+   - citazioni dirette: una per fonte secondaria, due per una primaria, di al più 30 parole ciascuna;
+   - in pubblico, per fonte, al più due passi e 40 parole, voci in evidenza comprese (l'«estratto molto breve»
+     dell'art. 43-bis della legge sul diritto d'autore: non deve dispensare dal leggere l'originale); i passi completi
+     restano nel registro interno, nel repository privato;
+   - un passo che nomina un'altra fonte del modulo la riprende e non la alleggerisce: il codice lo segnala e il fatto si
+     cita dall'originale; una fonte letta in una copia si nomina senza collegare la copia (`"url": ""` nella scheda);
+   - la voce propria del modello, autore e sfondo, fino a un quarto delle parole del modulo (`MODEL_MAX`); lo sfondo
+     viene solo da ciò che il modello sa senza cercare (fino a giugno 2026), verificato dal modello economico: ciò che
+     arriva da una ricerca è una fonte e si cita.
+   Quando una fonte è piena si cercano altre fonti sugli stessi fatti, prima tra quelle già acquisite dal nodo e poi con
+   la catena (`da_cercare` nella traccia), e ciò che resta oltre il tetto si accorcia. Nessuna eccezione per le fonti
+   insostituibili (discussa e scartata il 30 novembre: chiamerebbe in causa la redazione senza un criterio che la
+   giustifichi), e nessuna specie di frase «sintesi» a parte (la divisione tra più fonti basta).
+   Come ci si è arrivati, sul modulo Navier-Stokes: la prima versione poggiava per un terzo su Scientific American e ne
+   mostrava più di metà parola per parola; con un tetto in quote (un quarto del modulo, 29 novembre) scendeva al 16%;
+   con i tetti fissi a 60 parole (30 novembre, mattina) aveva cinque fonti oltre il tetto e 391 parole di troppo su
+   1.396. Le fonti già acquisite (NPR, ABC, Der Standard, il comunicato e le regole del Clay Institute, la versione dei
+   contatti nel resoconto di OpenAI) hanno ridotto l'eccesso a 129 parole e corretto due errori (il Clay Institute
+   «tace», mentre l'11 settembre aveva pubblicato un comunicato; la versione di OpenAI «manca», mentre stava nel suo
+   resoconto). La catena sulle lacune rimaste (8 ricerche scritte da Claude in `scout.json`, via dei motori; il primo
+   tentativo sulla via «web», cioè Bing, non ha portato nulla; circa 0,4 $) ha portato RTVE con Córdoba, COPE con
+   Martínez-Zoroa, l'Unione Matematica Italiana, la versione di Bubeck al New York Times (letta in una copia di
+   dnyuz.com, approvata in automatico lo stesso giorno: da segnare come copia) e l'annuncio di Cao-Labora e Chen, un
+   risultato costruito sulla dimostrazione di OpenAI. Il resto è stato accorciato. Con la regola in vigore (quarta
+   versione, 30 novembre, pomeriggio) tornano le due cose che solo Scientific American riporta (il giudizio di
+   Cao-Labora sull'approccio, OpenAI che all'annuncio non capiva la dimostrazione del suo modello) e lo sfondo spiega
+   di più (l'esplosione, che cosa garantisce un controllo in Lean; il modello economico ha giudicato dubbie altre due
+   frasi di sfondo, che cos'è una singolarità e il ruolo della forza esterna: la prima ora poggia su NPR e sull'Unione
+   Matematica Italiana, la seconda è tolta). Risultato: 63 frasi, 1.540 parole, 23 fonti (erano 14), nessuna oltre il
+   tetto; voce propria del modello 19% (autore 12%, sfondo 8%), tutto lo sfondo giudicato verificabile; zero problemi. Restano da cercare un'analisi del metodo indipendente da Scientific American, la conferma di
+   Fefferman che RTVE riporta, il New York Times nell'originale.
    **Chi sceglie le fonti del testo (idea della redazione, 29 novembre).** Dopo la scrematura già stabilita (giudice,
    Matrici, confronto con il testo), Claude decide quali fonti entrano nel testo secondo il contributo che portano,
    leggendo quelle proposte e, per ogni fatto, la fonte migliore della sua Matrice; ogni scelta è registrata con il
@@ -761,7 +784,7 @@ via d'uscita dai costi delle API è l'autonomia per tema (6.10). Le stime si rif
 
 ## 10. Da fare
 
-L'elenco unico di Ubik. Aggiornato il 28 novembre.
+L'elenco unico di Ubik. Aggiornato il 30 novembre.
 
 **In corso**
 - Tirare le somme con la redazione sui tre giri del 28 sera (risultati nella 0.4); rifare la misura contro Wikipedia
@@ -788,6 +811,9 @@ L'elenco unico di Ubik. Aggiornato il 28 novembre.
    agenzie); la storia prima del 2026 come sotto-domanda del laboratorio.
 6. Misurare nel bilancio i minuti di GitHub e il costo di ogni passo (Exa, Tavily, OpenRouter).
 7. Leggere i termini di Exa sulla conservazione dei risultati.
+7a. La lista «da leggere» (6.4): come entrano nel nodo le pagine lette dalla redazione (Nature, il Guardian, il New
+    York Times, Le Monde); segnare dnyuz.com come copia nel controllo di credibilità; nel prossimo giro della catena i tre
+    pezzi di Nature (l'articolo sull'ipotesi di Riemann, la notizia su Navier-Stokes, l'editoriale sull'attribuzione).
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
@@ -797,7 +823,8 @@ L'elenco unico di Ubik. Aggiornato il 28 novembre.
 **Da fare, nodi e sito**
 11. Con la redazione: che cosa entra nel testo di un modulo e che cosa resta a latere.
 12. Il formato a moduli in tre parti sugli altri nodi, quando la redazione lo considera pronto; l'accorpamento dei
-    moduli della delega (rinviato).
+    moduli della delega (rinviato). Il testo come reportage con la regola del 30 novembre (7.2) sugli altri moduli del
+    nodo della matematica, dopo l'approvazione della redazione; il controllo di `reportage.py` nel codice comune dei nodi.
 13. Il controllo di aderenza frase per frase anche per il testo scritto in chat.
 14. Un nodo nuovo con la strada del laboratorio, misurato contro Wikipedia con i costi.
 15. Il modello dei dati del sito e un prototipo in sola lettura (`docs/modello-dati.md`).
@@ -812,6 +839,10 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 30 novembre: nei testi dei nodi una regola unica contro il plagio, senza eccezioni (7.2): riscrivere sempre e
+  attribuire, tetti fissi per fonte (80 parole per le secondarie, 150 per le primarie), voce propria del modello fino a
+  un quarto; nella selezione delle fonti conta la credibilità della testata, un quarto dei giudizi va alle pagine in
+  attesa, le pagine rifiutate dai siti diventano una lista «da leggere» (6.4).
 - 28 novembre: autonomia per tema e registro unico; soglia del 10% per tre giri; i temi di Claude per ora; aprire tutti
   i risultati delle API (non si possono conservare); un motore per ricerca più il complemento; ricerche adattive;
   Tavily sul piano mensile, Exa ricaricato; il nodo della matematica riscritto in chat con card per voci e contributi.
