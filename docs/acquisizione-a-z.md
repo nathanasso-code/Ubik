@@ -538,14 +538,50 @@ nessuno se ne accorgesse: sul nodo della matematica erano 163, tra cui il Guardi
 Euronews e Nature. Non sono un compito per la redazione (dietro un pagamento sarebbero illeggibili anche per lei):
 restano elencate, le più credibili prima (`python tools/judge_candidates.py da_leggere NODO`,
 `reports/scout/NODO/da-leggere.json`), e quelle in alto nella classifica (nel quarto migliore delle pagine aperte nel
-giro, al più 10; mai quelle dei soli motori) danno una ricerca del loro titolo al giro di catena successivo
-(`ricerche-rifiutate.json`, dopo le lacune dei moduli, al più un sesto delle ricerche), per trovare la notizia in fonti
-leggibili. Il solo fatto di essere rifiutata non basta. Nulla aggira il rifiuto. Le pagine con un errore passeggero
+giro, al più 10; mai quelle dei soli motori), se il giudice dal solo titolo le trova pertinenti (circa 0,0003 $ a
+titolo), danno una ricerca del loro titolo al giro di catena successivo (`ricerche-rifiutate.json`, dopo le lacune dei
+moduli, al più un sesto delle ricerche), per trovare la notizia in fonti leggibili. Il solo fatto di essere rifiutata
+non basta, e nemmeno la classifica: nel giro di prova del 30 novembre tre ricerche su quattro inseguivano pagine fuori
+tema (il lavoro dei giovani laureati a Montréal, le mappe britanniche, PISA), perché le parole del caso di un nodo
+trasversale sono larghe. Una pagina nota solo per impronta (un risultato dei motori scartato) che una via di Ubik
+ritrova (le fonti del nodo la collegano, una proposta in chat) si riapre una volta e si conserva con il suo indirizzo:
+l'articolo di Nature sull'ipotesi di Riemann era stato aperto come risultato di un motore, rifiutato (406) e ridotto a
+un'impronta, così sembrava mai aperto. Nulla aggira il rifiuto. Le pagine con un errore passeggero
 (429, 502, 503, 504) si riprovano al giro successivo.
 
 Senza `tutti` nella richiesta, le pagine dei motori corrono nelle corsie come le altre, e quelle che non entrano si
 perdono (i risultati non si conservano): negli scout del 30 novembre su Navier-Stokes, senza `tutti`, se ne sono aperte
 80 su circa 350. Per le ricerche sulle lacune si mette sempre `tutti`.
+
+**Copie contate, non scartate; il budget come unico limite** (30 novembre, redazione). Nel giornale la ripetizione ha
+valore (misura il peso di una notizia e moltiplica le fonti della sintesi), e in parte anche nei nodi: le copie si
+contano. Prima di aprire, la classifica raggruppa le copie probabili di una pagina (lo stesso DOI o numero arXiv a un
+altro indirizzo, o lo stesso titolo di almeno sei parole su un altro sito: un pezzo d'agenzia, un articolo
+ripubblicato): si apre la meglio classificata, le altre ne alzano la diffusione («ripreso da N siti», +0,5 ciascuna fino
+a +1,5) e restano in classifica senza corsia; se il sito rifiuta la migliore, nello stesso giro si apre la sua copia
+successiva. Sul nodo della matematica 30 copie probabili, quasi tutte giuste (lo stesso articolo su arXiv e alphaXiv, le
+dichiarazioni ripubblicate, Le Monde ripreso da un altro sito); qualche titolo uguale unisce documenti diversi ma
+vicinissimi (la conferenza di Tao e il suo articolo). Prima si riconoscevano solo dopo averle aperte e pagate (123 su
+circa 2.050, il 6%). Nel giornale nessun raggruppamento prima di aprire: le Matrici le contano già. Il giudice apre
+tutte le pagine tenute dal codice (`k=` alto nella richiesta) finché il budget basta (circa 0,0005 $ di modello a pagina
+più i minuti di GitHub: mille pagine circa 0,60 $); quando non basta, prima le pagine dei motori, che non possono
+aspettare, e il resto lo scelgono le corsie. Sul nodo della matematica il giudice aveva già aperto 1.432 delle 1.488
+pagine tenute: il filtro vero è il primo livello.
+
+**Il giro di prova delle nuove regole** (catena del 30 novembre, sera, su `ia-matematica`, `k=2000`, budget 1 $, con
+`tutti`). Il giudice ha scelto 473 pagine (tutte quelle nuove tenute dal codice: il budget bastava, le corsie non hanno
+dovuto tagliare), ne ha giudicate 381, 75 buone (52 trovate solo dai motori); 32 copie probabili contate e non aperte;
+nessuna copia aperta al posto di una pagina rifiutata (nessuna rifiutata aveva copie). I tre pezzi di Nature proposti in
+chat: la notizia su Navier-Stokes e l'editoriale sull'attribuzione rifiutati (406), l'articolo su Riemann saltato come già
+visto (sopra). Tra le pagine nuove il documento di OpenAI sull'esplosione per le equazioni di Eulero. Costo: modelli
+0,12 $ (giudice 0,08, riferimenti 0,03), Exa 29 ricerche (circa 0,20), Tavily 7 crediti, 37 minuti di GitHub (circa
+0,30): circa 0,65 $.
+
+**I link delle pagine archiviate** (30 novembre). L'archivio conservava il testo di una pagina, non i suoi link; lo
+scheletro dei moduli (7.2) li legge per sapere chi collega chi. Ora il giudice tiene i link del corpo del testo delle
+pagine da archiviare e l'archivio li scrive (`outbound_links`); per le pagine archiviate prima, `tools/archive_links.py`
+le scarica una volta (robots.txt e riserva TDM rispettati, nessun modello; `runs/segnali.request` con `collegamenti`):
+sul nodo della matematica 746 pagine su 1.125 hanno link, 378 nessuno (PDF, pagine senza link nel testo).
 
 **Setaccio**: i link citati dalle pagine «contributo» (solo nel corpo del testo) diventano i candidati del giro
 successivo, in ordine di quante pagine buone li citano, fino a 250 per giro. Si ferma quando un giro non trova nulla. Nelle catene il giudizio fa un giro solo (`rounds=1`):
@@ -761,6 +797,34 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    Matematica Italiana, la seconda è tolta). Risultato: 63 frasi, 1.540 parole, 23 fonti (erano 14), nessuna oltre il
    tetto; voce propria del modello 19% (autore 12%, sfondo 8%), tutto lo sfondo giudicato verificabile; zero problemi. Restano da cercare un'analisi del metodo indipendente da Scientific American, la conferma di
    Fefferman che RTVE riporta, il New York Times nell'originale.
+   **Il formato del modulo (prototipo del 30 novembre, sera; `chat/modulo.py`, `modulo-navier-stokes.html`).** Tre viste
+   parallele con un tasto ciascuna:
+   - **Breve**: circa 200 parole, scritta da capo e non tagliata dall'approfondita (`BREVE` in `reportage_ns.py`): i
+     fatti essenziali, il punto conteso con le sue parti, il giudizio più importante; stesse note, stessi tetti, stessi
+     controlli (`reportage.check(R.BREVE)`). Prende il posto della frase di sintesi in apertura del modulo precedente.
+   - **Approfondita**: il reportage.
+   - **Scheletro**: solo le fonti, ancorate ai paragrafi dell'approfondita, perché è il testo a trovare la relazione tra
+     di loro per quello che dicono, più che i soli link. Due versioni da confrontare. *Albero*: ramo per ramo, le fonti
+     primarie in alto («fa la notizia»), sotto chi le riporta o concorda (le fonti che il testo cita nelle stesse frasi)
+     e chi le collega (i link delle pagine archiviate); dove il testo mette a confronto posizioni opposte, il ramo si
+     divide nelle versioni (`VERSIONI` in `reportage_ns.py`: chi, la tesi con parole di Ubik, le fonti), con le fonti
+     fuori dalla contesa a parte. *A confronto*: gli stessi rami come schede; le versioni opposte una di fronte
+     all'altra con il peso di ogni fonte nel testo e le voci degli esperti sotto; dove non c'è contesa, la filiera da chi
+     fa la notizia a chi la racconta a chi la interpreta. Lo scheletro serve anche a mettere in contrapposizione diretta
+     le voci opposte nei nodi controversi.
+   La provenienza a tre colori: dalle fonti attribuito, dalle fonti contesto, voce di Ubik (passaggi e sfondo insieme, una
+   sola percentuale; la differenza resta nel dettaglio della frase). Sotto le viste, nell'ordine: le voci (gli esperti
+   dalle fonti e i post social del modulo, segnati «dai social»; un post con un errore di fatto resta fuori, con il
+   motivo, in `SOCIAL_OUT`), Da notare, Che cosa manca, le fonti numerate (con «riportato anche da» per le copie
+   riconosciute dalla classifica e i passi brevi), le altre fonti sul tema (le Matrici del margine con i componenti del
+   giornale, le prime cinque visibili) e le pagine non lette. Il dibattito non è più una sezione: sta nel testo.
+   **Che cosa entra nel testo (regola proposta il 30 novembre).** Ciò che serve alla domanda del modulo ed è: un fatto
+   della vicenda, dalla fonte più primaria e credibile, con le conferme come note in più; un punto conteso, sempre con le
+   versioni di tutte le parti; un giudizio esperto che cambia il modo di leggere i fatti (uno per posizione, qualificato
+   e indipendente, i conflitti dichiarati); il contesto necessario; costi e conseguenze. Restano fuori le ripetizioni
+   dello stesso fatto (diventano «riportato anche da»), i commenti senza fatti o argomenti nuovi, la credibilità bassa,
+   ciò che appartiene a un altro modulo, le voci che ripetono una posizione già rappresentata; vanno nel margine, nelle
+   voci o in riserva, sempre annotati.
    **Chi sceglie le fonti del testo (idea della redazione, 29 novembre).** Dopo la scrematura già stabilita (giudice,
    Matrici, confronto con il testo), Claude decide quali fonti entrano nel testo secondo il contributo che portano,
    leggendo quelle proposte e, per ogni fatto, la fonte migliore della sua Matrice; ogni scelta è registrata con il
