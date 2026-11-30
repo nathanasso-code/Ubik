@@ -284,6 +284,15 @@ lo consente e non c'è la riserva TDM, estrae il testo (trafilatura, PDF con pyp
 origine, testata, livello, data e «trovata con». Al massimo 40 voci nuove per fonte a giro. Costo: zero, tranne
 l'abbonamento GNews (49,99 euro al mese, circa 32 richieste al giorno su 1.000).
 
+Le newsletter (`tools/collect_mail.py`, nello stesso giro): la casella Gmail di Ubik letta in sola lettura, archiviate
+solo le newsletter delle 21 fonti registrate (`registry/ai-regulation-newsletters.json`), riconosciute dall'indirizzo
+con il segno «+», dal mittente o dalla pubblicazione Substack; finiscono nel corpus e quindi nella ricerca proprietaria
+(4.9) che la catena usa per i nodi. A novembre circa 80. Il 30 novembre: le sezioni di una pubblicazione Substack
+scrivono da `<pubblicazione>+<sezione>@substack.com` e dal 4 novembre erano scartate come mittenti sconosciuti (Epoch
+AI, Andy Masley); corretto, le arretrate entrano alla raccolta successiva (i messaggi non si toccano). Da controllare le
+iscrizioni che tacciono dal 4 novembre (Brundage, Mitchell, AlgorithmWatch, Digital Conflicts, AI Policy US). I link
+delle newsletter passano dai tracciatori dei mittenti e per ora non contano come citazioni (6.4).
+
 Le testate seguite per sezione hanno anche il feed di tutto il sito, filtrato con le parole dei Topic
 (`tools/feed_wide.py`, `registry/parole-topic.json`). Corpus al 28 novembre (documenti nell'indice): circa 24.750 in
 `ai`, 11.000 in `ai-regulation`, 5.500 in `ai-research`, 2.600 in `science`, 830 pagine citate, 120.000 voci dei feed
@@ -476,14 +485,43 @@ solo i motori: 102 sarebbero stati scartati (il postmortem di de Moura, «FLT: A
 Buzzard, lo Stacks Project, il resoconto del Riemann-Projekt). Ora contano come trovati cercando il caso; restano le
 esclusioni di piattaforme, post, pagine di servizio e home, e ogni pagina che passa è letta dal giudice. Sui nodi di
 prova (fair use, weight space, Maidan) la classifica e le scelte della redazione non cambiano.
-La credibilità della testata (30 novembre, redazione: l'articolo di Nature sull'ipotesi di Riemann, collegato da due
-fonti del nodo, era 164° su 1.588 e non è mai stato aperto). I segnali sopra leggono solo indirizzo e titolo, così
-Nature, il Guardian e un blog pesavano allo stesso modo. Ora conta chi sta dietro il sito (`tools/sites.py grades`):
-il grado del registro dei siti, e per i siti fuori dal registro i segnali che non chiedono un modello (dominio
-istituzionale, elenchi di ottobre, piattaforme, riscrittori, una voce di Wikidata come testata o istituzione,
-conservata in `registry/testate.json` e richiesta di nuovo dopo 90 giorni): alta +1,5, media +0,5, bassa -1,5. Una
-pagina collegata da più fonti del nodo pesa di più (+0,5 per ogni fonte oltre la prima, fino a +1,5). L'articolo di
-Nature sale al 92° posto.
+**I segnali comuni e le corsie** (30 novembre, redazione; `tools/signals.py`, comune ai nodi e al giornale). L'articolo
+di Nature sull'ipotesi di Riemann, collegato da due fonti del nodo, era 164° su 1.588 e non è mai stato aperto: i
+segnali sopra leggono solo indirizzo e titolo, così Nature, il Guardian e un blog pesavano allo stesso modo. Ora la
+classifica legge, senza aprire la pagina:
+- **la credibilità** di chi sta dietro il sito (`tools/sites.py grades`): il grado del registro dei siti, e fuori dal
+  registro i segnali che non chiedono un modello (dominio istituzionale, elenchi di ottobre, piattaforme, riscrittori,
+  una voce di Wikidata come testata o istituzione, conservata in `registry/testate.json` per 90 giorni): alta +1,5,
+  media +0,5, bassa -1,5;
+- **la diffusione**, i condivisori di un link contati una volta: le fonti del nodo che lo collegano o lo citano come
+  prova, pesate per il loro grado (alta 1, media 0,6, le altre 0,3: un link da Nature conta più di uno da un blog); le
+  fonti del corpus di Ubik che lo collegano (feed dei siti e degli autori, account Mastodon seguiti, Telegram); gli
+  account Bluesky che l'hanno postato (visti dalla scoperta, e cercati per link con l'account di Ubik); i punti di
+  Hacker News; le tendenze dei link di Mastodon (l'istanza di Ubik e quattro grandi istanze, un'interrogazione
+  ciascuna). I conteggi in rete stanno in `registry/condivisioni.json` per 7 giorni, al più 100 link chiesti per giro
+  (`SHARES_MAX`). Peso da 0 a 3 («circola: N condivisori»). Una pagina collegata da più fonti del nodo pesa anche di
+  più nel segnale «linkato dalle fonti del nodo» (+0,5 per ogni fonte oltre la prima, fino a +1,5).
+- **le corsie**, tre classifiche separate, ciascuna con la sua quota delle pagine che il giudice apre (decise con la
+  redazione: 45, 30, 25; un nodo controverso o di nicchia può alzare gli outsider con `"corsie"` in `scout.json`):
+  **autorevoli** (sito di grado alta o documento primario: studio, documento ufficiale, documento citato come prova
+  dalle fonti del nodo), in ordine di punteggio; **diffuse** (almeno due condivisori, o 30 punti su Hacker News, o fonti
+  del nodo che pesano 1,5), in ordine di diffusione; **outsider** (tutto ciò che non è autorevole: siti mai visti o
+  senza grado, piccoli blog, voci emergenti), in ordine di punteggio. Una pagina autorevole e condivisa sta in due
+  classifiche, e la prende la prima corsia che la raggiunge; i posti che una corsia non riempie passano alle altre in
+  proporzione alle quote. «In attesa» non è una corsia: una pagina scoperta a fine giro compete nella sua corsia al
+  giro dopo (la quota di un quarto per le pagine in attesa, aggiunta la mattina del 30, è tolta).
+Misura sul nodo della matematica, senza rete: 1.488 pagine tenute, 1.047 autorevoli, 231 con almeno due condivisori,
+441 outsider; su `k=220` il giudice ne aprirebbe 99, 66, 55, su `k=80` 36, 24, 20. Con i segnali in rete
+(`runs/segnali.request`, `.github/workflows/segnali.yml`, nessun modello, 5 minuti; `reports/scout/NODO/corsie.json`):
+221 siti cercati in Wikidata, 48 riconosciuti come testate o istituzioni; dei 144 link chiesti, 76 condivisi su
+Bluesky (fino a 88 account per l'annuncio di OpenAI su Navier-Stokes) e 43 su Hacker News; nessuno tra i link di
+tendenza di Mastodon, che seguono l'attualità generale e servono poco a un nodo di nicchia (gli account Mastodon seguiti
+contano attraverso il corpus). Corsie: 1.094 autorevoli, 273 diffuse, 394 outsider; l'articolo di Nature sale al 48°
+posto. In testa alle diffuse il post di Buzzard sui controesempi (62 condivisori), il resoconto di Retraction Watch
+sui preprint ritirati da OpenAI (25), il New York Times dell'8 settembre (50). Nel giornale
+gli stessi segnali si scrivono su ogni notizia della settimana (`segnali` in `select_ai_week`); la selezione non li usa
+ancora: lì la diffusione conterà anche le testate che riprendono la stessa storia, e gli outsider potranno avere una
+quota della prima pagina (da decidere con la redazione).
 
 **Secondo livello, il giudizio** (`tools/judge_candidates.py`, `prompts/judge-node.txt`). Gira nello stesso giro dello scout, così
 vede anche le pagine trovate solo dai motori (che non si conservano). Per i primi `k=` della classifica apre la pagina, ne prende le prime 1.400 parole e chiede a DeepSeek V4.1 Flash (circa 0,0003 $ a pagina): è pertinente? che tipo di pagina? è
@@ -497,15 +535,17 @@ Quattro fasce: **contributo** (punteggio da 5), **copertura** (pertinente, da 3 
 Matrici e alle card), **scarto**, e dal 30 novembre **da leggere**: le pagine che il sito ha rifiutato al programma
 (pagamento, blocco dei programmi, robots.txt, riserva TDM: 402, 403, 406, 451). Prima finivano tra gli scarti senza che
 nessuno se ne accorgesse: sul nodo della matematica erano 163, tra cui il Guardian, il New York Times, Le Monde, El País,
-Euronews e Nature. Diventano una lista per la redazione, le più credibili e meglio classificate prima
-(`python tools/judge_candidates.py da_leggere NODO`, `reports/scout/NODO/da-leggere.json`); nulla aggira il rifiuto. Le
-pagine con un errore passeggero (429, 502, 503, 504) si riprovano al giro successivo.
+Euronews e Nature. Non sono un compito per la redazione (dietro un pagamento sarebbero illeggibili anche per lei):
+restano elencate, le più credibili prima (`python tools/judge_candidates.py da_leggere NODO`,
+`reports/scout/NODO/da-leggere.json`), e quelle in alto nella classifica (nel quarto migliore delle pagine aperte nel
+giro, al più 10; mai quelle dei soli motori) danno una ricerca del loro titolo al giro di catena successivo
+(`ricerche-rifiutate.json`, dopo le lacune dei moduli, al più un sesto delle ricerche), per trovare la notizia in fonti
+leggibili. Il solo fatto di essere rifiutata non basta. Nulla aggira il rifiuto. Le pagine con un errore passeggero
+(429, 502, 503, 504) si riprovano al giro successivo.
 
-**Le pagine in attesa** (30 novembre). Le pagine dei motori si possono leggere solo durante l'esecuzione (i loro
-risultati non si conservano), quindi riempivano ogni `k=` e le pagine in attesa dai giri precedenti non venivano mai
-raggiunte: sul nodo della matematica 56 pagine tenute dal primo livello e mai aperte, tra cui Nature, Quanta, il
-Guardian, Le Monde, gli articoli di Scientific American sull'ipotesi di Riemann e le dichiarazioni di Tao. Ora un
-quarto di `k=` (almeno 10) va prima alle pagine in attesa, nell'ordine della classifica.
+Senza `tutti` nella richiesta, le pagine dei motori corrono nelle corsie come le altre, e quelle che non entrano si
+perdono (i risultati non si conservano): negli scout del 30 novembre su Navier-Stokes, senza `tutti`, se ne sono aperte
+80 su circa 350. Per le ricerche sulle lacune si mette sempre `tutti`.
 
 **Setaccio**: i link citati dalle pagine «contributo» (solo nel corpo del testo) diventano i candidati del giro
 successivo, in ordine di quante pagine buone li citano, fino a 250 per giro. Si ferma quando un giro non trova nulla. Nelle catene il giudizio fa un giro solo (`rounds=1`):
@@ -811,9 +851,13 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
    agenzie); la storia prima del 2026 come sotto-domanda del laboratorio.
 6. Misurare nel bilancio i minuti di GitHub e il costo di ogni passo (Exa, Tavily, OpenRouter).
 7. Leggere i termini di Exa sulla conservazione dei risultati.
-7a. La lista «da leggere» (6.4): come entrano nel nodo le pagine lette dalla redazione (Nature, il Guardian, il New
-    York Times, Le Monde); segnare dnyuz.com come copia nel controllo di credibilità; nel prossimo giro della catena i tre
-    pezzi di Nature (l'articolo sull'ipotesi di Riemann, la notizia su Navier-Stokes, l'editoriale sull'attribuzione).
+7a. Segnare dnyuz.com come copia nel controllo di credibilità; nel prossimo giro della catena i tre pezzi di Nature
+    (l'articolo sull'ipotesi di Riemann, la notizia su Navier-Stokes, l'editoriale sull'attribuzione). Le pagine
+    rifiutate nel margine del nodo come «non lette» (titolo, testata, link). Gli accessi ufficiali delle testate ai
+    programmi (il Guardian ha un'interfaccia pubblica): verificare le condizioni. I link delle newsletter attraverso i
+    tracciatori dei mittenti, perché contino nella diffusione. Mastodon come via di scoperta dei link (oggi conta solo
+    per diffusione). Le corsie nel giornale (6.4), con la redazione. I post social nei nodi: oggi entrano solo se
+    citati nel testo di un modulo; nel margine non hanno posto (da decidere con la redazione).
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
@@ -841,8 +885,9 @@ locale per la prima scrematura, il runner sul computer della redazione.
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
 - 30 novembre: nei testi dei nodi una regola unica contro il plagio, senza eccezioni (7.2): riscrivere sempre e
   attribuire, tetti fissi per fonte (80 parole per le secondarie, 150 per le primarie), voce propria del modello fino a
-  un quarto; nella selezione delle fonti conta la credibilità della testata, un quarto dei giudizi va alle pagine in
-  attesa, le pagine rifiutate dai siti diventano una lista «da leggere» (6.4).
+  un quarto; nella selezione delle fonti tre corsie separate (autorevoli 45%, diffuse 30%, outsider 25%) con credibilità
+  e diffusione calcolate da un codice comune ai nodi e al giornale; le pagine rifiutate dai siti non sono più scarti,
+  e solo quelle in alto in classifica danno una ricerca del titolo (6.4).
 - 28 novembre: autonomia per tema e registro unico; soglia del 10% per tre giri; i temi di Claude per ora; aprire tutti
   i risultati delle API (non si possono conservare); un motore per ricerca più il complemento; ricerche adattive;
   Tavily sul piano mensile, Exa ricaricato; il nodo della matematica riscritto in chat con card per voci e contributi.
