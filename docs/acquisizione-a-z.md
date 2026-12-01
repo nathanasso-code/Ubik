@@ -803,21 +803,37 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
      fatti essenziali, il punto conteso con le sue parti, il giudizio più importante; stesse note, stessi tetti, stessi
      controlli (`reportage.check(R.BREVE)`). Prende il posto della frase di sintesi in apertura del modulo precedente.
    - **Approfondita**: il reportage.
-   - **Scheletro**: solo le fonti, ancorate ai paragrafi dell'approfondita, perché è il testo a trovare la relazione tra
-     di loro per quello che dicono, più che i soli link. Due versioni da confrontare. *Albero*: ramo per ramo, le fonti
-     primarie in alto («fa la notizia»), sotto chi le riporta o concorda (le fonti che il testo cita nelle stesse frasi)
-     e chi le collega (i link delle pagine archiviate); dove il testo mette a confronto posizioni opposte, il ramo si
-     divide nelle versioni (`VERSIONI` in `reportage_ns.py`: chi, la tesi con parole di Ubik, le fonti), con le fonti
-     fuori dalla contesa a parte. *A confronto*: gli stessi rami come schede; le versioni opposte una di fronte
-     all'altra con il peso di ogni fonte nel testo e le voci degli esperti sotto; dove non c'è contesa, la filiera da chi
-     fa la notizia a chi la racconta a chi la interpreta. Lo scheletro serve anche a mettere in contrapposizione diretta
-     le voci opposte nei nodi controversi.
+   - **Scheletro**: il feed del modulo (1° dicembre, redazione: i nodi sono nati come un feed di fonti su un tema, e
+     quell'impronta resta). Un'unica lista di tutte le fonti del modulo, citate nel testo e no (`chat/scheletro.py`: le
+     citate, le fonti del margine che il giudice ha dato «sì» per il tema tolte la credibilità bassa e le copie di una
+     citata, i post social del modulo tolti quelli con un errore di fatto, `SOCIAL_OUT`), in tre ordinamenti: **per
+     punto**, il legame con il testo (sotto ogni paragrafo prima le fonti citate, con il quadratino e il numero della
+     nota, poi quelle che riguardano quel punto, dalla più recente); **per data**, il giornale del nodo (tutte, dalla
+     più recente, con i filtri nel testo, fuori dal testo, social; le fonti di una Matrice del margine in una riga con
+     «+N sullo stesso fatto»); **per contesa**, chi risponde a chi (nei punti contesi le versioni una di fronte
+     all'altra, con le fonti che le sostengono, le citate prima e le altre dietro «+N»; poi i fili: una fonte e le fonti
+     che le rispondono, con il verbo). Tre livelli: una riga (il quadratino colorato per tipo, tratteggiato e senza
+     numero se la fonte è fuori dal testo; la testata, il titolo, la data, quante fonti rispondono, la corsia); la riga
+     aperta (una frase di contesto, dove sta nel testo con «torna al testo», la parte che sostiene e a chi risponde con
+     la frase della fonte, le copie, la Matrice, il tipo e la credibilità); la card del giornale o i passi brevi. Una nota
+     nel testo apre la sua riga nello scheletro. Lo scheletro è l'unico posto delle fonti: la lista in fondo al modulo e
+     il blocco delle altre fonti sul tema non ci sono più. Le relazioni le dà il modello economico
+     (`tools/node_relations.py`, su richiesta: `runs/margine.request` con `relazioni` o `solo_relazioni`): per ogni
+     fonte, con il testo archiviato, le versioni contese e le fonti a cui può rispondere (le primarie del modulo, quelle
+     che collega, le testate che nomina), il punto del modulo, la parte che sostiene e a chi risponde (contesta,
+     conferma, precisa, riprende), ogni volta con una frase della fonte che il codice ritrova nel testo, altrimenti
+     l'affermazione cade. Sul modulo Navier-Stokes 65 fonti (23 citate, 42 fuori dal testo) per 0,007 $; 10 affermazioni
+     cadute senza frase ritrovata; 55 «riprende», 30 «contesta», 22 «precisa», 5 «conferma». I verbi sono ancora
+     imprecisi: un giornale che riporta la smentita di OpenAI risulta a volte «contesta» invece di «riprende». Le
+     relazioni mostrano anche ciò che il testo pesa poco: una ventina di fonti contestano la corrispondenza tra la
+     dimostrazione in Lean e quella scritta (il lemma 8.6), e l'approfondita la cita in una frase. Una prima prova, il 30
+     novembre, aveva due versioni dello scheletro (un albero per derivazione e schede a confronto); restano nel
+     ordinamento per contesa.
    La provenienza a tre colori: dalle fonti attribuito, dalle fonti contesto, voce di Ubik (passaggi e sfondo insieme, una
-   sola percentuale; la differenza resta nel dettaglio della frase). Sotto le viste, nell'ordine: le voci (gli esperti
-   dalle fonti e i post social del modulo, segnati «dai social»; un post con un errore di fatto resta fuori, con il
-   motivo, in `SOCIAL_OUT`), Da notare, Che cosa manca, le fonti numerate (con «riportato anche da» per le copie
-   riconosciute dalla classifica e i passi brevi), le altre fonti sul tema (le Matrici del margine con i componenti del
-   giornale, le prime cinque visibili) e le pagine non lette. Il dibattito non è più una sezione: sta nel testo.
+   sola percentuale; la differenza resta nel dettaglio della frase). Le note sono i quadratini del nodo, colorati per
+   tipo di fonte. Sotto le viste: le voci (gli esperti dalle fonti e i post social del modulo, segnati «dai social»), Da
+   notare, Che cosa manca. Le fonti e le pagine non lette stanno nello scheletro. Il dibattito non è più una sezione: sta
+   nel testo.
    **Che cosa entra nel testo (regola proposta il 30 novembre).** Ciò che serve alla domanda del modulo ed è: un fatto
    della vicenda, dalla fonte più primaria e credibile, con le conferme come note in più; un punto conteso, sempre con le
    versioni di tutte le parti; un giudizio esperto che cambia il modo di leggere i fatti (uno per posizione, qualificato
@@ -935,8 +951,10 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
 12. Il formato a moduli in tre parti sugli altri nodi, quando la redazione lo considera pronto; l'accorpamento dei
     moduli della delega (rinviato). Il testo come reportage con la regola del 30 novembre (7.2) sugli altri moduli del
     nodo della matematica, dopo l'approvazione della redazione; il controllo di `reportage.py` nel codice comune dei nodi.
-12a. Il prototipo del modulo (7.2, `modulo-navier-stokes.html`): la redazione sceglie tra i due scheletri (Albero, A
-    confronto) e indica che cosa cambiare; le modifiche si fanno con il materiale già raccolto, senza nuovi giri. Poi il
+12a. Il prototipo del modulo (7.2, `modulo-navier-stokes.html`): la redazione guarda lo scheletro come feed (tre
+    ordinamenti, tre livelli) e indica che cosa cambiare; i verbi delle relazioni da rendere più precisi (riprendere
+    una smentita non è contestare); il peso della contesa su Lean e la dimostrazione scritta nel testo; l'ordinamento per
+    data nella pagina del nodo, per tutti i moduli; le modifiche si fanno con il materiale già raccolto, senza nuovi giri. Poi il
     formato sugli altri moduli: la sintesi breve, le `VERSIONI` dei punti contesi, le voci. Una regola per scegliere i
     post social da mostrare tra le voci (pertinenza al modulo, nessun errore di fatto; oggi a mano, `SOCIAL_OUT`). La
     regola su che cosa entra nel testo (7.2), da approvare.
@@ -954,6 +972,9 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 1° dicembre: lo scheletro è il feed del modulo, l'unico posto delle fonti, citate e no, con tre ordinamenti (per
+  punto, per data, per contesa) e tre livelli (riga, riga aperta, card o Matrice); le relazioni tra le fonti le dà il
+  modello economico, sempre con una frase ritrovata; le note tornano quadratini colorati per tipo (7.2).
 - 30 novembre, sera: le copie si contano e non si scartano (nei nodi si apre la migliore, le altre ne alzano la
   diffusione; nel giornale restano tutte); il giudice apre tutte le pagine tenute finché il budget basta, le corsie
   decidono solo quando non basta (6.4); l'archivio conserva i link delle pagine; il modulo ha tre viste parallele,
