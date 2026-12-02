@@ -818,17 +818,28 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
      la frase della fonte, le copie, la Matrice, il tipo e la credibilità); la card del giornale o i passi brevi. Una nota
      nel testo apre la sua riga nello scheletro. Lo scheletro è l'unico posto delle fonti: la lista in fondo al modulo e
      il blocco delle altre fonti sul tema non ci sono più. Le relazioni le dà il modello economico
-     (`tools/node_relations.py`, su richiesta: `runs/margine.request` con `relazioni` o `solo_relazioni`): per ogni
-     fonte, con il testo archiviato, le versioni contese e le fonti a cui può rispondere (le primarie del modulo, quelle
-     che collega, le testate che nomina), il punto del modulo, la parte che sostiene e a chi risponde (contesta,
-     conferma, precisa, riprende), ogni volta con una frase della fonte che il codice ritrova nel testo, altrimenti
-     l'affermazione cade. Sul modulo Navier-Stokes 65 fonti (23 citate, 42 fuori dal testo) per 0,007 $; 10 affermazioni
-     cadute senza frase ritrovata; 55 «riprende», 30 «contesta», 22 «precisa», 5 «conferma». I verbi sono ancora
-     imprecisi: un giornale che riporta la smentita di OpenAI risulta a volte «contesta» invece di «riprende». Le
-     relazioni mostrano anche ciò che il testo pesa poco: una ventina di fonti contestano la corrispondenza tra la
-     dimostrazione in Lean e quella scritta (il lemma 8.6), e l'approfondita la cita in una frase. Una prima prova, il 30
-     novembre, aveva due versioni dello scheletro (un albero per derivazione e schede a confronto); restano nel
-     ordinamento per contesa.
+     (`tools/node_relations.py`, su richiesta: `runs/margine.request` con `relazioni` o `solo_relazioni`; `rifai_mappa`
+     rifà solo la mappa). Per ogni fonte, con il testo archiviato (fino a 6.000 parole), le versioni contese e le fonti a
+     cui può rispondere (le primarie del modulo, quelle che collega, le testate che nomina), il modello dice il punto
+     del modulo, le parti, i rapporti con le altre fonti e fino a otto questioni che solleva, ogni volta con una frase
+     della fonte che il codice ritrova nel testo, altrimenti l'affermazione cade. **Chi parla e il verbo (2 dicembre,
+     redazione: distinguere la ripresa dalla contesa).** Il modello dice solo chi parla nella frase: la fonte con la
+     sua voce, oppure un terzo che la fonte riporta, con il nome. Il verbo lo decide il codice: una voce riportata non
+     è mai «contesta» (la fonte «riprende» chi parla, e la posizione resta come voce riportata, attribuita a lui);
+     «contesta», «conferma» e «precisa» solo per la voce propria; una frase con un verbo di attribuzione non in prima
+     persona («said», «denied», «according to», «secondo», «ha dichiarato», in cinque lingue) conta come riportata
+     qualunque cosa dica il modello; quando il modello nomina come chi parla la fonte stessa (OpenAI per il post di
+     OpenAI) è voce propria. La risposta grezza del modello si conserva, e i verbi si ricalcolano gratis
+     (`rideriva`). **La misura** su un campione di 44 relazioni etichettate a mano
+     (`chat/campione-relazioni-navier-stokes.json`, resta come banco di prova; `misura` lo applica a qualunque file di
+     relazioni): il primo metodo 16 verbi giusti su 44, e delle 27 «contesta» date solo 10 erano vere; il nuovo metodo
+     20-22 giusti sulle 33-34 coppie con un verbo atteso o dato (le altre sono voci riportate attaccate a chi parla, non
+     errori), e le «contesta» date sono giuste 5 o 6 volte su 6 o 7. Il prezzo: delle 11 vere contese il nuovo metodo
+     ne trova 5 o 6; le altre finiscono attribuite agli autori del preprint come voce riportata, o come «precisa».
+     Il campione è tratto dalle relazioni del primo metodo, quindi pesa le sue contese. Costo: circa 0,017 $ per le 65
+     fonti e la mappa. Nell'ordinamento per contesa le **voci riportate** si contano una volta, con le fonti che le
+     riprendono (OpenAI ripresa da 19 fonti, Buckmaster da 17, Bastounis e colleghi da 9); la loro posizione si mostra
+     solo quando indica un'altra fonte, perché il modello spesso dà come bersaglio il documento di chi parla.
    La provenienza a tre colori: dalle fonti attribuito, dalle fonti contesto, voce di Ubik (passaggi e sfondo insieme, una
    sola percentuale; la differenza resta nel dettaglio della frase). Le note sono i quadratini del nodo, colorati per
    tipo di fonte. Sotto le viste: le voci (gli esperti dalle fonti e i post social del modulo, segnati «dai social»), Da
@@ -841,6 +852,32 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
    dello stesso fatto (diventano «riportato anche da»), i commenti senza fatti o argomenti nuovi, la credibilità bassa,
    ciò che appartiene a un altro modulo, le voci che ripetono una posizione già rappresentata; vanno nel margine, nelle
    voci o in riserva, sempre annotati.
+   **Le lacune emergono scrivendo: la mappa delle questioni (2 dicembre, redazione).** Il testo di Navier-Stokes era stato
+   scritto dalle fonti scelte per il testo, senza una vista d'insieme delle 65 fonti del modulo, e la contesa sulla
+   corrispondenza tra Lean e testo scritto, sollevata da una ventina di fonti, era rimasta in una frase. Ora prima di
+   scrivere si fa la mappa: `node_relations.py` raccoglie le questioni che ogni fonte solleva (un fatto, una tesi, una
+   critica, con chi parla), una chiamata ne trae le questioni condivise e altre, a blocchi di 120, assegnano ogni
+   questione a una di quelle; il codice conta per ognuna le fonti, le testate, le testate credibili (alta e media, o
+   citate) e le voci. La mappa indica che cosa leggere meglio, non sostituisce la lettura: per trattare una questione
+   si legge e si cita una delle fonti che la sollevano. Il controllo di scrittura (`reportage.py`) vuole che ogni
+   questione con almeno tre testate credibili sia trattata in un paragrafo che cita una delle sue fonti, o esclusa con
+   un motivo (`COPERTURA` in `reportage_ns.py`; «paragrafo via chiave» quando la mappa conosce la questione solo da chi
+   riprende un originale che il testo cita). Vale per l'approfondita, non per la breve. **Prova di richiamo**: dieci
+   fonti scelte a caso, tre lunghe, lette per intero da Claude (67 questioni) e confrontate con la mappa; con al più 4
+   questioni per fonte e 2.500 parole di testo la mappa ne coglieva circa 30, con 8 questioni e 6.000 parole circa 43.
+   Perde soprattutto le questioni di una sola fonte e i fatti secondari delle analisi lunghe (per esempio il preprint
+   di Constantin, Ignatova e Vicol citato da Science et Vie). Sul modulo: 100 questioni, 29 sopra la soglia; la mappa
+   divide ancora uno stesso tema in più questioni vicine (sette sulla verifica in Lean, sei sul merito).
+   **La riscrittura dalla mappa (2 dicembre).** Delle 29 questioni, 21 erano già trattate; mancavano la contesa tra il
+   testo e la verifica, la dichiarazione dei medaglie Fields (presa dall'originale, non dalla ripresa di Retraction
+   Watch) e l'«intervento umano minimo» di cui parla Buckmaster; la questione dei preprint ritirati è esclusa perché
+   riguarda altri manoscritti, nel modulo «Che cosa è successo». Un paragrafo nuovo, «Il testo e la verifica», legge il
+   preprint completo di Bastounis, Circelli e Hansen (le copie sul sito di Cambridge, `copie` in `SRC`), Der Standard
+   con Josef Urban e un audit indipendente (Carlos Toledo, fatto con l'IA e non rivisto) che trova l'enunciato formale
+   identico a quello del Clay Institute. Risultato: 1.811 parole, 25 fonti, voce propria del modello 18%, zero
+   problemi; tutte le 29 questioni trattate o escluse; la breve, 205 parole, ha una frase sulla contesa. Resta da
+   cercare la risposta di OpenAI sulle discordanze, che New Scientist avrebbe raccolto e che arriva solo di seconda
+   mano.
    **Chi sceglie le fonti del testo (idea della redazione, 29 novembre).** Dopo la scrematura già stabilita (giudice,
    Matrici, confronto con il testo), Claude decide quali fonti entrano nel testo secondo il contributo che portano,
    leggendo quelle proposte e, per ogni fatto, la fonte migliore della sua Matrice; ogni scelta è registrata con il
@@ -952,8 +989,11 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     moduli della delega (rinviato). Il testo come reportage con la regola del 30 novembre (7.2) sugli altri moduli del
     nodo della matematica, dopo l'approvazione della redazione; il controllo di `reportage.py` nel codice comune dei nodi.
 12a. Il prototipo del modulo (7.2, `modulo-navier-stokes.html`): la redazione guarda lo scheletro come feed (tre
-    ordinamenti, tre livelli) e indica che cosa cambiare; i verbi delle relazioni da rendere più precisi (riprendere
-    una smentita non è contestare); il peso della contesa su Lean e la dimostrazione scritta nel testo; l'ordinamento per
+    ordinamenti, tre livelli) e indica che cosa cambiare; la mappa delle questioni e il controllo di copertura (7.2) da
+    approvare, con la soglia di tre testate credibili; nelle relazioni, la posizione delle voci riportate rispetto
+    all'altra parte (oggi il modello indica spesso il documento di chi parla) e le contese vere che il nuovo metodo
+    attribuisce agli autori del preprint; la mappa che divide uno stesso tema in più questioni; la risposta di OpenAI
+    sulle discordanze tra testo e codice (New Scientist) da cercare; l'ordinamento per
     data nella pagina del nodo, per tutti i moduli; le modifiche si fanno con il materiale già raccolto, senza nuovi giri. Poi il
     formato sugli altri moduli: la sintesi breve, le `VERSIONI` dei punti contesi, le voci. Una regola per scegliere i
     post social da mostrare tra le voci (pertinenza al modulo, nessun errore di fatto; oggi a mano, `SOCIAL_OUT`). La
@@ -972,6 +1012,10 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 2 dicembre: le lacune del testo emergono scrivendo: prima la mappa delle questioni del modulo, poi il testo, e il
+  controllo vuole trattata o esclusa con un motivo ogni questione sollevata da almeno tre testate credibili; la mappa
+  dice che cosa leggere, non sostituisce la lettura. Nelle relazioni il modello dice chi parla e il codice decide il
+  verbo: riportare una voce non è contestare (7.2).
 - 1° dicembre: lo scheletro è il feed del modulo, l'unico posto delle fonti, citate e no, con tre ordinamenti (per
   punto, per data, per contesa) e tre livelli (riga, riga aperta, card o Matrice); le relazioni tra le fonti le dà il
   modello economico, sempre con una frase ritrovata; le note tornano quadratini colorati per tipo (7.2).
