@@ -282,7 +282,7 @@ per ISSN o un elenco di autori; si conserva l'abstract), API di arXiv, ricerche 
 pagine, aggregatori esclusi, la testata vera come origine). Per ogni voce nuova apre la pagina dell'editore se robots.txt
 lo consente e non c'è la riserva TDM, estrae il testo (trafilatura, PDF con pypdf) e lo salva in `corpus/<ambito>/` con
 origine, testata, livello, data e «trovata con». Al massimo 40 voci nuove per fonte a giro. Costo: zero, tranne
-l'abbonamento GNews (49,99 euro al mese, circa 32 richieste al giorno su 1.000).
+l'abbonamento GNews (49,99 euro al mese). Uso misurato dall'8 novembre al 2 dicembre: 356 richieste in 24 giorni, circa 15 al giorno su 1.000 consentite (otto per giro, uno o due giri al giorno); 3.046 voci nuove, l'8% di tutte le voci raccolte. La ricerca inglese sull'IA ne legge 100 delle circa 2.000 disponibili per finestra; quella italiana sull'energia ha dato 11 voci in un mese. Il giornale non le usa: la selezione settimanale gira dal 9 novembre con le sole fonti approvate (`tiers=approved`) e GNews è in prova. Ai nodi arrivano attraverso la via del corpus dello scout: 184 candidati su circa 13.000 in sei nodi, 5 giudicati contributo e 4 copertura (quasi tutti sui data center).
 
 Le newsletter (`tools/collect_mail.py`, nello stesso giro): la casella Gmail di Ubik letta in sola lettura, archiviate
 solo le newsletter delle 21 fonti registrate (`registry/ai-regulation-newsletters.json`), riconosciute dall'indirizzo
