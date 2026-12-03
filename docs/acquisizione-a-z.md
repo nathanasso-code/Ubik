@@ -1044,6 +1044,28 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     in un solo gruppo della raccolta e le pagine si aprono una dopo l'altra (ordine di 25 minuti in più al giorno, circa
     4-5 $ al mese di minuti oltre la quota). **Proposta di prova**: accendere solo `g-en-ia` con `pages` 40 e `open_max`
     150 per una settimana, misurando minuti, spesa e pertinenti in più; la redazione decide (spesa nuova).
+    **La prova sui nodi (3 dicembre, notte)** (`tools/title_bench_node.py`, `runs/judge.request titoli_nodo=NODO`;
+    `reports/prove/titoli-nodo/`). Domanda della redazione: il criterio vale per ogni raccoglitore? Sulle 2.293 pagine del
+    nodo della matematica già giudicate sul testo (928 contributi, 95 coperture, 1.130 scarti; escluse le «da leggere»),
+    il modello economico ha dato un voto da 0 a 3 dal solo titolo e indirizzo: 0,009 $, nessuna apertura. **A parità di
+    aperture il modello sceglie molto meglio dell'ordine del codice** (`rank_score`): sul primo quarto 360 contributi
+    contro 235, sulla metà 716 contro 442, sui tre quarti 911 contro 728; l'ordine del codice, dentro le pagine che ha già
+    tenuto, non fa meglio del caso (i suoi segnali misurano credibilità e diffusione, non la pertinenza). Con voto almeno 1
+    si aprono 1.577 pagine su 2.293, si prendono 906 contributi su 928 (98%) e si evitano 680 scarti su 1.130. La regola
+    a parole del codice prima del 28 novembre ne apriva 1.281 e prendeva 726 contributi (78%). Navier-Stokes (90 pagine):
+    52 contributi, il modello li prende tutti, le parole 38. Per tipo e per via il modello prende almeno il 94% in ogni
+    gruppo (studi 151 su 161, documenti primari 107 su 111, riferimenti 104 su 110). I 22 contributi persi: articoli
+    matematici senza parole sull'IA nel titolo (zenodo, aiXiv, arXiv), schede di vulnerabilità, un post di Tao sul blowup
+    di Eulero. Limite: le pagine sono quelle che il codice aveva già tenuto e il giudice aperto; le scartate dal codice
+    non hanno un giudizio sul testo. **Proposta**: nei nodi il giudice apre prima per voto del modello sul titolo (da 1
+    in su), e dentro lo stesso voto valgono corsie, credibilità e diffusione; lo stesso passo per GNews (sopra) e per
+    ogni raccoglitore che non può aprire tutto. Da decidere con la redazione.
+    **L'archivio** (domanda della redazione, 3 dicembre): resta legato al giudizio. `tools/archive_node.py` conserva con
+    il testo solo le pagine contributo e copertura (con `tutti`, le pertinenti), dopo ogni giro di catena, scout,
+    settimana e siti: oggi 1.324 pagine per la matematica, 586 per i data center, 288 per il fair use. Le pagine non
+    aperte o scartate non entrano; dei risultati dei motori resta solo l'impronta. Aprire tutto solo per archiviare non è
+    in vigore: la decisione del 28 novembre è aprire tutti i risultati delle API e archiviare tutto ciò che è pertinente
+    (6.10), e si applica solo con `tutti` nella richiesta.
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
