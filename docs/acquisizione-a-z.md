@@ -810,12 +810,17 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
      punto**, il legame con il testo (sotto ogni paragrafo prima le fonti citate, con il quadratino e il numero della
      nota, poi quelle che riguardano quel punto, dalla più recente); **per data**, il giornale del nodo (tutte, dalla
      più recente, con i filtri nel testo, fuori dal testo, social; le fonti di una Matrice del margine in una riga con
-     «+N sullo stesso fatto»); **per contesa**, chi risponde a chi (nei punti contesi le versioni una di fronte
-     all'altra, con le fonti che le sostengono, le citate prima e le altre dietro «+N»; poi i fili: una fonte e le fonti
-     che le rispondono, con il verbo). Tre livelli: una riga (il quadratino colorato per tipo, tratteggiato e senza
+     «+N sullo stesso fatto»); **per contesa** (3 dicembre), ogni punto conteso come una domanda («La verifica in Lean
+     garantisce la dimostrazione scritta?», `DOMANDE` in `reportage_ns.py`), le risposte una di fronte all'altra, ogni
+     risposta fatta di voci (chi la sostiene con la propria voce, una persona o un'istituzione con la fonte in cui
+     parla, `VERSIONI[...]["voci"]`; poi «+N altre fonti con la propria voce» dalle relazioni), e sotto ogni voce,
+     ripiegate, le fonti che la riprendono su quel punto. Niente verbi tra fonti: la redazione non distingueva alla
+     lettura «contesta», «conferma» e «precisa», perché il verbo non dice su che cosa una fonte dà torto o ragione
+     all'altra; la domanda lo dice. Una fonte compare una volta sola: una copia di una voce (la sua frase sta nel
+     testo della voce) va sotto la voce, una fonte che risponde in tutti e due i sensi alla stessa domanda resta fuori. Tre livelli: una riga (il quadratino colorato per tipo, tratteggiato e senza
      numero se la fonte è fuori dal testo; la testata, il titolo, la data, quante fonti rispondono, la corsia); la riga
-     aperta (una frase di contesto, dove sta nel testo con «torna al testo», la parte che sostiene e a chi risponde con
-     la frase della fonte, le copie, la Matrice, il tipo e la credibilità); la card del giornale o i passi brevi. Una nota
+     aperta (una frase di contesto, dove sta nel testo con «torna al testo», la risposta che dà nei punti contesi, le
+     voci che riporta, le copie, la Matrice, il tipo e la credibilità); la card del giornale o i passi brevi. Una nota
      nel testo apre la sua riga nello scheletro. Lo scheletro è l'unico posto delle fonti: la lista in fondo al modulo e
      il blocco delle altre fonti sul tema non ci sono più. Le relazioni le dà il modello economico
      (`tools/node_relations.py`, su richiesta: `runs/margine.request` con `relazioni` o `solo_relazioni`; `rifai_mappa`
@@ -837,22 +842,24 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
      errori), e le «contesta» date sono giuste 5 o 6 volte su 6 o 7. Il prezzo: delle 11 vere contese il nuovo metodo
      ne trova 5 o 6; le altre finiscono attribuite agli autori del preprint come voce riportata, o come «precisa».
      Il campione è tratto dalle relazioni del primo metodo, quindi pesa le sue contese. Costo: circa 0,017 $ per le 65
-     fonti e la mappa. Nell'ordinamento per contesa le **voci riportate** si contano una volta, con le fonti che le
-     riprendono (OpenAI ripresa da 19 fonti, Buckmaster da 17, Bastounis e colleghi da 9); la loro posizione si mostra
-     solo quando indica un'altra fonte, perché il modello spesso dà come bersaglio il documento di chi parla.
+     fonti e la mappa. I verbi restano nei dati (servono alla misura), ma lo scheletro non li mostra più (3 dicembre):
+     usa chi parla, per mettere le riprese sotto la voce giusta, e le parti, per le risposte alle domande. La mappa
+     resta ferma quando si rifanno le relazioni (`mappa` per rifarla), perché la copertura del testo rimanda alle sue
+     questioni per numero.
    La provenienza a tre colori: dalle fonti attribuito, dalle fonti contesto, voce di Ubik (passaggi e sfondo insieme, una
    sola percentuale; la differenza resta nel dettaglio della frase). Le note sono i quadratini del nodo, colorati per
    tipo di fonte. Sotto le viste: le voci (gli esperti dalle fonti e i post social del modulo, segnati «dai social»), Da
    notare, Che cosa manca. Le fonti e le pagine non lette stanno nello scheletro. Il dibattito non è più una sezione: sta
    nel testo.
-   **Che cosa entra nel testo (regola proposta il 30 novembre).** Ciò che serve alla domanda del modulo ed è: un fatto
+   **Che cosa entra nel testo (regola del 30 novembre, in vigore dal 3 dicembre).** Ciò che serve alla domanda del modulo ed è: un fatto
    della vicenda, dalla fonte più primaria e credibile, con le conferme come note in più; un punto conteso, sempre con le
    versioni di tutte le parti; un giudizio esperto che cambia il modo di leggere i fatti (uno per posizione, qualificato
    e indipendente, i conflitti dichiarati); il contesto necessario; costi e conseguenze. Restano fuori le ripetizioni
    dello stesso fatto (diventano «riportato anche da»), i commenti senza fatti o argomenti nuovi, la credibilità bassa,
    ciò che appartiene a un altro modulo, le voci che ripetono una posizione già rappresentata; vanno nel margine, nelle
    voci o in riserva, sempre annotati.
-   **Le lacune emergono scrivendo: la mappa delle questioni (2 dicembre, redazione).** Il testo di Navier-Stokes era stato
+   **Le lacune emergono scrivendo: la mappa delle questioni (2 dicembre, redazione; in vigore dal 3 dicembre, con la
+   soglia di tre testate credibili).** Il testo di Navier-Stokes era stato
    scritto dalle fonti scelte per il testo, senza una vista d'insieme delle 65 fonti del modulo, e la contesa sulla
    corrispondenza tra Lean e testo scritto, sollevata da una ventina di fonti, era rimasta in una frase. Ora prima di
    scrivere si fa la mappa: `node_relations.py` raccoglie le questioni che ogni fonte solleva (un fatto, una tesi, una
@@ -989,15 +996,13 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     moduli della delega (rinviato). Il testo come reportage con la regola del 30 novembre (7.2) sugli altri moduli del
     nodo della matematica, dopo l'approvazione della redazione; il controllo di `reportage.py` nel codice comune dei nodi.
 12a. Il prototipo del modulo (7.2, `modulo-navier-stokes.html`): la redazione guarda lo scheletro come feed (tre
-    ordinamenti, tre livelli) e indica che cosa cambiare; la mappa delle questioni e il controllo di copertura (7.2) da
-    approvare, con la soglia di tre testate credibili; nelle relazioni, la posizione delle voci riportate rispetto
-    all'altra parte (oggi il modello indica spesso il documento di chi parla) e le contese vere che il nuovo metodo
-    attribuisce agli autori del preprint; la mappa che divide uno stesso tema in più questioni; la risposta di OpenAI
+    ordinamenti, tre livelli; per contesa: domande, voci, riprese) e indica che cosa cambiare; la mappa che divide uno
+    stesso tema in più questioni; le «altre fonti con la propria voce» che il modello mette da una parte, da
+    ricontrollare (qualche precisazione finisce tra le risposte); la risposta di OpenAI
     sulle discordanze tra testo e codice (New Scientist) da cercare; l'ordinamento per
     data nella pagina del nodo, per tutti i moduli; le modifiche si fanno con il materiale già raccolto, senza nuovi giri. Poi il
     formato sugli altri moduli: la sintesi breve, le `VERSIONI` dei punti contesi, le voci. Una regola per scegliere i
-    post social da mostrare tra le voci (pertinenza al modulo, nessun errore di fatto; oggi a mano, `SOCIAL_OUT`). La
-    regola su che cosa entra nel testo (7.2), da approvare.
+    post social da mostrare tra le voci (pertinenza al modulo, nessun errore di fatto; oggi a mano, `SOCIAL_OUT`).
 13. Il controllo di aderenza frase per frase anche per il testo scritto in chat.
 14. Un nodo nuovo con la strada del laboratorio, misurato contro Wikipedia con i costi.
 15. Il modello dei dati del sito e un prototipo in sola lettura (`docs/modello-dati.md`).
@@ -1012,6 +1017,10 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 3 dicembre: nello scheletro niente verbi tra fonti; un punto conteso è una domanda, le risposte sono fatte di voci e
+  sotto ogni voce stanno le fonti che la riprendono, una fonte una volta sola (7.2). La redazione lascia a Claude le
+  proposte aperte: entrano in vigore la mappa delle questioni con il controllo di copertura (soglia di tre testate
+  credibili) e la regola su che cosa entra nel testo.
 - 2 dicembre: le lacune del testo emergono scrivendo: prima la mappa delle questioni del modulo, poi il testo, e il
   controllo vuole trattata o esclusa con un motivo ogni questione sollevata da almeno tre testate credibili; la mappa
   dice che cosa leggere, non sostituisce la lettura. Nelle relazioni il modello dice chi parla e il codice decide il
