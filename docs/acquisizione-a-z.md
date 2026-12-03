@@ -985,6 +985,27 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     per diffusione). Le corsie nel giornale (6.4), con la redazione. I post social nei nodi: oggi entrano solo se
     citati nel testo di un modulo; nel margine non hanno posto (da decidere con la redazione).
 
+7b. **GNews e la scelta delle pagine da aprire (3 dicembre, prossimo lavoro).** GNews è sfruttato all'1,5% della
+    quota (1.1) e ridotto alla radice dal codice: della ricerca inglese sull'IA si chiedono 100 articoli su 2.000-2.500
+    per finestra, la raccolta ne tiene i primi 40 nuovi per il tetto per fonte, e il giornale non li vede perché gira
+    con le sole fonti approvate dal 9 novembre (scelta per la misura di base, mai rivista). Il vincolo vero è aprire le
+    pagine (tempo e minuti di GitHub), non le richieste. Proposta: prendere tutto, aprire poco (titolo, descrizione e
+    testata di tutti gli articoli; doppioni e aggregatori via dal codice; il modello economico giudica e si aprono solo
+    le pagine che passano); ricerche orientate per ambito del giornale e per nodo al posto di quella larga; GNews come
+    motore nei giri dei nodi; il giornale di nuovo con le fonti in prova, provato prima sulla settimana chiusa.
+    **Il test prima di decidere come scegliere** (richiesta della redazione: quanto conta il titolo, quanto è affidabile
+    il giudizio sul titolo, che cosa si perde): sui circa 3.000 articoli GNews già aperti e conservati con il testo
+    (nessuna apertura nuova), per due o tre argomenti (un nodo, per esempio i data center, e un ambito del giornale,
+    per esempio il diritto d'autore): (a) il modello economico giudica la pertinenza dal solo titolo, poi da titolo e
+    descrizione, poi con la testata; (b) lo stesso modello giudica il testo intero, con la frase pertinente ritrovata
+    nel testo; (c) Claude legge una sessantina di testi, tutti quelli pertinenti nel testo ma scartati dal titolo più
+    un campione degli accordi, e giudica sia il titolo sia il testo, per misurare entrambi i giudizi del modello. Ne
+    escono: quanti articoli pertinenti hanno un titolo che li farebbe scartare, quanto aggiunge la descrizione, e che
+    cosa hanno in comune quelli persi (testata, quota dei suoi articoli pertinenti all'argomento, sezione nell'indirizzo,
+    lingua). Da lì un punteggio di apertura (giudizio sul titolo e sulla descrizione più il peso della testata
+    sull'argomento) con la soglia scelta per un richiamo dato (per esempio il 90% dei pertinenti) al minimo di aperture.
+    Costo stimato: pochi decimi di dollaro, tutto in modello economico, oltre alla lettura di Claude.
+
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
 9. Un tema per le 374 fonti seguite che non ne hanno; per ogni nodo nuovo, il suo tema.
