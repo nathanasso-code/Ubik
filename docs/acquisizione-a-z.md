@@ -1005,6 +1005,33 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     lingua). Da lì un punteggio di apertura (giudizio sul titolo e sulla descrizione più il peso della testata
     sull'argomento) con la soglia scelta per un richiamo dato (per esempio il 90% dei pertinenti) al minimo di aperture.
     Costo stimato: pochi decimi di dollaro, tutto in modello economico, oltre alla lettura di Claude.
+    **Risultato del test (3 dicembre sera)** (`tools/gnews_open_test.py`, `runs/judge.request apertura_gnews`;
+    analisi `tools/gnews_open_analysis.py`; dati in `reports/prove/gnews-apertura/`). 2.886 articoli, due argomenti: il
+    nodo dei data center (domanda del nodo più perimetro) e l'ambito del diritto d'autore. Spesa misurata 0,12 $, 18
+    minuti. Voti da 0 a 3; pertinente = 2 o 3 sul testo (primi 1.200 parole) con la frase ritrovata. Data center: 369
+    pertinenti (12,8%); dal titolo con voto almeno 1 si aprono 507 articoli e si prende il 90%; con la descrizione 542 e
+    il 93,8%; la testata data al modello non cambia nulla (546, 93,8%). Diritto d'autore: 33 pertinenti (1,1%: la
+    ricerca GNews è sull'IA in generale e sull'energia); titolo 126 aperture e 87,9%, con la descrizione 96 e 93,9%.
+    Aprire chi passa su titolo e descrizione per almeno uno dei due argomenti: 636 articoli su 2.886 (22%). La
+    descrizione recupera circa metà dei persi dal titolo (19 su 37 e 3 su 4). In italiano il titolo perde di più (data
+    center: preso il 67% dal titolo, 81% con la descrizione, contro il 92% e il 95% in inglese). **La lettura di Claude**
+    (41 persi dal titolo più 23 accordi e falsi positivi): dei 37 persi sui data center solo una decina sono davvero
+    pertinenti (la causa di Missoula sotto un titolo muto, la lettera dei lettori, la legge che accelera i data center, i
+    test britannici sulle comunità, i riepiloghi giornalieri con una voce sul tema); gli altri sono pezzi di borsa e di
+    economia con una frase sui referendum: il giudizio sul testo è largo (2 a una menzione con un dato), quindi il
+    richiamo vero del titolo è più alto di quello misurato. Diritto d'autore: 3 persi su 4 veri (diritti sulla propria
+    immagine via diritto d'autore, accordi di VerticalScope con i laboratori dentro una trimestrale, la legge italiana
+    sulle opere fatte con l'IA). Gli accordi del campione sono giusti; alcuni «pertinenti» sono energia per i data center
+    senza comunità (il perimetro del nodo va stretto meglio nel prompt). 13 testi di swissinfo e altri sono menu, non
+    articoli (errore di estrazione, non del titolo). **Che cosa hanno in comune i persi**: pezzi di finanza, opinione e
+    riepiloghi in cui il tema è un paragrafo; testate generaliste o economiche (livemint, quotidiano.net, techstartups);
+    il peso della testata sull'argomento è basso (mediana 0,09 contro 0,18 dei pertinenti presi); le sezioni
+    nell'indirizzo non distinguono nulla. **Punteggio di apertura proposto**: voto su titolo e descrizione più a × peso
+    della testata (quota dei suoi articoli pertinenti all'argomento, lisciata, senza l'articolo stesso). Al 90% di
+    richiamo il peso della testata con a = 2 fa risparmiare poco (480 aperture contro 507 del solo titolo e 542 di
+    titolo e descrizione); conviene la regola semplice: si apre ogni articolo con voto almeno 1 su titolo e descrizione,
+    per qualunque argomento attivo, e il peso della testata si tiene solo per ordinare le aperture quando il tempo non
+    basta. Da decidere con la redazione; dopo vengono le altre proposte del 7b.
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
