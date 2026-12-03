@@ -1032,6 +1032,18 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     titolo e descrizione); conviene la regola semplice: si apre ogni articolo con voto almeno 1 su titolo e descrizione,
     per qualunque argomento attivo, e il peso della testata si tiene solo per ordinare le aperture quando il tempo non
     basta. Da decidere con la redazione; dopo vengono le altre proposte del 7b.
+    **«Prendere tutto, aprire poco»: il codice (3 dicembre, sera, spento)** (`tools/gnews_triage.py`, chiamato da
+    `tools/collect.py`). Per una fonte GNews con `"triage": true`: si tolgono i già visti, il modello economico dà il voto
+    a titolo e descrizione di ogni articolo nuovo per tutti gli argomenti attivi (i cinque ambiti del giornale e i nodi
+    di `nodi-attivi.json`), si aprono solo quelli con voto almeno 1, dal voto più alto, fino a `open_max` (120 di
+    partenza); gli scartati non si conservano (solo i conteggi nel log); un lotto fallito passa intero; nel record resta
+    il voto (`apertura`). Oggi nessuna fonte ha l'interruttore acceso. **Misure di oggi** (log della raccolta): un giro al
+    giorno, 8 richieste, circa 170 articoli visti e 100 aperti, mentre la sola ricerca inglese sull'IA ne ha 2.200-3.200
+    per finestra. **Stima con tutto** (un giro al giorno): circa 150 richieste su 1.000, 3.500 titoli giudicati (circa
+    90 chiamate, intorno a 1 $ al mese), aperture al 22% circa 770 al giorno contro 100: è il costo vero, perché GNews sta
+    in un solo gruppo della raccolta e le pagine si aprono una dopo l'altra (ordine di 25 minuti in più al giorno, circa
+    4-5 $ al mese di minuti oltre la quota). **Proposta di prova**: accendere solo `g-en-ia` con `pages` 40 e `open_max`
+    150 per una settimana, misurando minuti, spesa e pertinenti in più; la redazione decide (spesa nuova).
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
