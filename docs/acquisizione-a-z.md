@@ -1066,6 +1066,28 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     aperte o scartate non entrano; dei risultati dei motori resta solo l'impronta. Aprire tutto solo per archiviare non è
     in vigore: la decisione del 28 novembre è aprire tutti i risultati delle API e archiviare tutto ciò che è pertinente
     (6.10), e si applica solo con `tutti` nella richiesta.
+    **Gli scarti in archivio (4 dicembre, in vigore, redazione)**: il giudice tiene in memoria il testo di ogni pagina
+    che apre; a fine giro le pagine scarto, copia e ripresa vanno in `corpus/scarti/NODO/` con banda, tipo e pertinenza
+    (archivio «scarti» della ricerca proprietaria), senza un secondo download e senza minuti in più; i testi delle pagine
+    buone passano ad `archive_node.py` attraverso `scout-transient/NODO-texts.json`, che prima le riscaricava tutte.
+    **Le pagine mai aperte del laboratorio (4 dicembre)** (`tools/lab_title_test.py`, `runs/judge.request prova_lab=NODO`,
+    `reports/prove/titoli-nodo/ia-matematica-inedite-e-tipo.json`; 0,027 $ misurati, più circa 0,01 $ di un primo giro
+    con le risposte del modello troncate). Dei 532 candidati che il giudice non aveva mai aperto il modello, dal titolo,
+    ne vota 166 con 2 o 3: aperti e giudicati dal giudice del nodo, 62 contributi e 16 coperture (33 non leggibili); dei
+    25 di controllo con voto 0 nessun contributo. Tolti i 13 già giudicati con un altro indirizzo, **49 contributi nuovi**,
+    circa 45 distinti (il 5% in più sui 928 del nodo): tra questi «Navier-Stokes lost in translation» (stateofproof), il
+    repository di OpenAI su Navier-Stokes ed Eulero, la notizia del blowup rivendicato per Navier-Stokes senza forzante,
+    tre post di Scott Aaronson («The Mathocalypse»), Asterisk sull'automazione della matematica, il baco del kernel di
+    Lean (CVE-2026-72711) e le correzioni nel repository di Lean. Alcuni sono home page di progetti (mathandai.org,
+    icarm.io) che il giudice ha premiato: da rivedere a mano. 22 dei contributi erano tenuti dal codice ma mai entrati nel
+    budget, 8 scartati dal codice, 32 mai passati dalla classifica. **Il tipo di pagina dal titolo non funziona**: sulle
+    2.217 pagine giudicate il modello indovina il tipo nel 47% dei casi (notizie 81%, analisi 31%, studi 31%, opinioni
+    35%, SEO 4%) e le pagine derivate quasi mai (41 su 218, con 253 falsi allarmi): le corsie restano su credibilità e
+    diffusione, il modello serve solo alla pertinenza. **L'affidabilità dei siti dal giudizio** (proposta della redazione,
+    misura del 4 dicembre su tutti i nodi): 4.129 siti, 1.057 con almeno tre pagine giudicate, 324 mai utili; ma tra questi
+    ci sono SEC, PubMed, Reuters, New York Times, Bloomberg, Wall Street Journal e Nature, scartati perché il testo era
+    chiuso o fuori tema per quel nodo, non perché inaffidabili. Il dato serve come utilità del sito per tema, contata
+    solo sulle pagine lette per intero, per ordinare i feed di quel tema, non come credibilità e mai per escludere.
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
