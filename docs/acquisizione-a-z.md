@@ -911,6 +911,7 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
 | Brave | Senza credito; i termini vietano di conservare i risultati senza un piano apposito |
 | GitHub Actions | 0,006 $ al minuto oltre la quota (runner sul computer della redazione 0,002 $ dal 1° marzo 2026); minuti di novembre circa 4.300 |
 | GNews | 49,99 € al mese |
+| Aperture del giudice (misura del 4 dicembre, giro quotidiano del laboratorio) | 120 pagine aperte in 137 secondi, 93 giudicate per 0,0097 $ (circa 0,0001 $ a pagina, un terzo della stima di 0,0003); il tetto in dollari del giudice conta 0,0015 $ a pagina, quindi con 0,30 $ ammette 200 pagine e il limite vero è `candidati_per_giro` (120). Ogni 100 aperture in più al giorno: circa 0,01 $ di modello e 2 minuti di GitHub (circa 0,4 $ al mese oltre la quota). Il voto sui titoli: circa 0,005 $ ogni 1.000 titoli |
 
 ### 8.2 Stime a regime (28 novembre)
 
