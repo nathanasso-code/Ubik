@@ -911,7 +911,7 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
 | Brave | Senza credito; i termini vietano di conservare i risultati senza un piano apposito |
 | GitHub Actions | 0,006 $ al minuto oltre la quota (runner sul computer della redazione 0,002 $ dal 1° marzo 2026); minuti di novembre circa 4.300 |
 | GNews | 49,99 € al mese |
-| Aperture del giudice (misura del 4 dicembre, giro quotidiano del laboratorio) | 120 pagine aperte in 137 secondi, 93 giudicate per 0,0097 $ (circa 0,0001 $ a pagina, un terzo della stima di 0,0003); il tetto in dollari del giudice conta 0,0015 $ a pagina, quindi con 0,30 $ ammette 200 pagine e il limite vero è `candidati_per_giro` (120). Ogni 100 aperture in più al giorno: circa 0,01 $ di modello e 2 minuti di GitHub (circa 0,4 $ al mese oltre la quota). Il voto sui titoli: circa 0,005 $ ogni 1.000 titoli |
+| Aperture del giudice (misura del 4 dicembre, giro quotidiano del laboratorio; dal 4 dicembre sera, con l'accordo della redazione, 250 pagine a giro nei nodi quotidiani e 300 nei settimanali, budget del giudice 0,5 $) | 120 pagine aperte in 137 secondi, 93 giudicate per 0,0097 $ (circa 0,0001 $ a pagina, un terzo della stima di 0,0003); il tetto in dollari del giudice conta 0,0015 $ a pagina, quindi con 0,30 $ ammette 200 pagine e il limite vero è `candidati_per_giro` (120). Ogni 100 aperture in più al giorno: circa 0,01 $ di modello e 2 minuti di GitHub (circa 0,4 $ al mese oltre la quota). Il voto sui titoli: circa 0,005 $ ogni 1.000 titoli |
 
 ### 8.2 Stime a regime (28 novembre)
 
@@ -1181,6 +1181,23 @@ locale per la prima scrematura, il runner sul computer della redazione.
 - 13 novembre: fonti approvate per criterio, in automatico; Exa e Tavily al posto di Brave.
 
 ## 11. Come si lancia un'esecuzione
+
+**Il calendario** (4 dicembre; ore UTC, in Italia un'ora in più). GitHub ritarda i giri a calendario, a volte di ore, e
+ne salta alcuni: la raccolta, in calendario due volte al giorno, a fine novembre ne ha fatta una sola al giorno.
+
+| Quando | Che cosa (`ubik-corpus`, salvo dove detto) | Servizi a pagamento |
+| --- | --- | --- |
+| Ogni giorno 5:23 e 17:23 | Raccolta (`collect.yml`): feed dei registri, social, fonti in prova, GNews, Telegram, scienza, newsletter | GNews (abbonamento); modello solo con il voto GNews acceso |
+| Ogni giorno 4:23 | Siti approvati (`sites.yml`): feed dei siti, approvazioni automatiche, credibilità, autori e canali, Mastodon, voci social, archivio delle pagine trovate | DeepSeek (credibilità, voci), Tavily |
+| Ogni giorno 5:17 | Giro quotidiano dei nodi d'attualità (`settimana.yml`, oggi `ia-matematica`): persone, piano, scout, giudice (250 pagine; prova A/B del voto sui titoli), riferimenti, voci, archivio, bilancio, bozza, decisioni, integrazione | Exa, Tavily, DeepSeek; tetto 1 $ al giorno |
+| Sabato 3:41 | Giro settimanale dei nodi attivi (`settimana.yml`: fair use, data center, contenuti pubblicati, Nord Stream; 2 giri, 300 pagine a giro) e approvazioni di siti, autori, canali | Exa, Tavily, DeepSeek; tetto 4 $ alla settimana |
+| Lunedì 4:17 | Registro dei link, scoperta dei feed, fonti in prova (`links.yml`) | nessuno |
+| Lunedì 4:23 | Il giornale della settimana chiusa (`daily.yml`, Matrici, solo fonti approvate) | DeepSeek |
+| Lunedì 4:41 | Controllo di copertura (`coverage.yml`) | nessuno |
+| Martedì 5:17 | Repository pubblico: aggiornamento del corpus UCDP sull'Ucraina (`refresh-ucdp.yml`) | nessuno |
+| Quando cambiano i candidati | Controllo delle fonti candidate (`check-feeds.yml`) | nessuno |
+
+Tutto il resto parte solo da un file `runs/*.request` (tabella sotto).
 
 Scrivere una riga nel file di richiesta (un commento sotto, senza parole che siano anche opzioni) e spingerla su
 `main` di `ubik-corpus`:
