@@ -1182,21 +1182,26 @@ locale per la prima scrematura, il runner sul computer della redazione.
 
 ## 11. Come si lancia un'esecuzione
 
-**Il calendario** (4 dicembre; ore UTC, in Italia un'ora in più). GitHub ritarda i giri a calendario, a volte di ore, e
-ne salta alcuni: la raccolta, in calendario due volte al giorno, a fine novembre ne ha fatta una sola al giorno.
+**Il calendario** (4 dicembre, sera, dopo i tagli decisi con la redazione; ore UTC, in Italia un'ora in più). Finché il
+lavoro è sul nodo della matematica restano solo i giri che servono a lui e all'archivio delle fonti. GitHub ritarda i
+giri a calendario, a volte di ore, e ne salta alcuni.
 
-| Quando | Che cosa (`ubik-corpus`, salvo dove detto) | Servizi a pagamento |
-| --- | --- | --- |
-| Ogni giorno 5:23 e 17:23 | Raccolta (`collect.yml`): feed dei registri, social, fonti in prova, GNews, Telegram, scienza, newsletter | GNews (abbonamento); modello solo con il voto GNews acceso |
-| Ogni giorno 4:23 | Siti approvati (`sites.yml`): feed dei siti, approvazioni automatiche, credibilità, autori e canali, Mastodon, voci social, archivio delle pagine trovate | DeepSeek (credibilità, voci), Tavily |
-| Ogni giorno 5:17 | Giro quotidiano dei nodi d'attualità (`settimana.yml`, oggi `ia-matematica`): persone, piano, scout, giudice (250 pagine; prova A/B del voto sui titoli), riferimenti, voci, archivio, bilancio, bozza, decisioni, integrazione | Exa, Tavily, DeepSeek; tetto 1 $ al giorno |
-| Sabato 3:41 | Giro settimanale dei nodi attivi (`settimana.yml`: fair use, data center, contenuti pubblicati, Nord Stream; 2 giri, 300 pagine a giro) e approvazioni di siti, autori, canali | Exa, Tavily, DeepSeek; tetto 4 $ alla settimana |
-| Lunedì 4:17 | Registro dei link, scoperta dei feed, fonti in prova (`links.yml`) | nessuno |
-| Lunedì 4:23 | Il giornale della settimana chiusa (`daily.yml`, Matrici, solo fonti approvate) | DeepSeek |
-| Lunedì 4:41 | Controllo di copertura (`coverage.yml`) | nessuno |
-| Martedì 5:17 | Repository pubblico: aggiornamento del corpus UCDP sull'Ucraina (`refresh-ucdp.yml`) | nessuno |
-| Quando cambiano i candidati | Controllo delle fonti candidate (`check-feeds.yml`) | nessuno |
+| Quando | Che cosa (`ubik-corpus`, salvo dove detto) | Servizi a pagamento | Stato |
+| --- | --- | --- | --- |
+| Ogni giorno 5:23 | Raccolta (`collect.yml`): feed dei registri dell'IA e della scienza, social, fonti in prova, GNews, newsletter; Telegram solo a richiesta | GNews (abbonamento) | attivo, una volta al giorno (prima due); circa 10 minuti |
+| Ogni giorno 4:23 | Feed dei siti approvati, canali degli autori, Mastodon, anagrafe (`sites.yml`; le parti a pagamento solo a richiesta) | nessuno | attivo, circa 2 minuti |
+| Ogni giorno 5:17 | Giro quotidiano del nodo della matematica (`settimana.yml`): persone, piano, scout, giudice (250 pagine; prova A/B del voto sui titoli), riferimenti, voci, archivio, bilancio, bozza, decisioni, integrazione | Exa, Tavily, DeepSeek; tetto 1 $ al giorno | attivo |
+| Sabato 3:41 | Giro settimanale dei nodi attivi (fair use, data center, contenuti pubblicati, Nord Stream) e approvazioni | Exa, Tavily, DeepSeek | sospeso (`settimanale_automatico` false in `nodi-attivi.json`) |
+| Lunedì 4:17 | Registro dei link, scoperta dei feed, fonti in prova (`links.yml`) | nessuno | sospeso (cron commentato) |
+| Lunedì 4:23 | Il giornale della settimana chiusa (`daily.yml`) | DeepSeek | sospeso (cron commentato) |
+| Lunedì 4:41 | Controllo di copertura (`coverage.yml`) | nessuno | sospeso (cron commentato) |
+| Martedì 5:17 | Repository pubblico: corpus UCDP sull'Ucraina (`refresh-ucdp.yml`) | nessuno | attivo |
+| Quando cambiano i candidati | Controllo delle fonti candidate (`check-feeds.yml`) | nessuno | attivo |
 
+Si riaccendono quando il sito sarà fruibile o quando sarà il momento di controllare gli automatismi. Minuti misurati a
+fine novembre (30 giri per flusso): raccolta 1.514, siti 1.354 (quasi tutti dai giri a richiesta: quello a calendario
+dura 2 minuti), nodi 1.630. Una raccolta completa dura 47 minuti, di cui 38 per i 181 canali Telegram (9 voci nuove il
+4 dicembre); IA e scienza circa 10.
 Tutto il resto parte solo da un file `runs/*.request` (tabella sotto).
 
 Scrivere una riga nel file di richiesta (un commento sotto, senza parole che siano anche opzioni) e spingerla su
