@@ -1088,6 +1088,21 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     ci sono SEC, PubMed, Reuters, New York Times, Bloomberg, Wall Street Journal e Nature, scartati perché il testo era
     chiuso o fuori tema per quel nodo, non perché inaffidabili. Il dato serve come utilità del sito per tema, contata
     solo sulle pagine lette per intero, per ordinare i feed di quel tema, non come credibilità e mai per escludere.
+    **Il metodo nuovo nel giudice e la prova A/B (4 dicembre, sera)**. Nei nodi oggi il codice toglie le pagine inutili,
+    le ordina con i suoi segnali (parole del caso, credibilità, diffusione, vie) e le divide in tre corsie (45/30/25); il
+    giudice apre le prime di ogni corsia finché il budget basta. Il metodo nuovo aggiunge un passo prima delle corsie: il
+    modello dà un voto da 0 a 3 a titolo e indirizzo di ogni pagina tenuta (circa un centesimo per 2.000 titoli); le
+    pagine con voto 0 non si aprono e in ogni corsia si va prima per voto, poi per l'ordine di oggi. Tutto il resto resta
+    uguale. Nel codice: `JUDGE_TITLE_GRADE` (`1` metodo nuovo, `ab` prova), per nodo da `voto_titoli` in
+    `registry/nodi-attivi.json`, letto dal giro quotidiano (`settimana.yml`); `signals.pick(..., first=)`;
+    `title_grades` e `ab_report` in `tools/judge_candidates.py`. **Prova A/B accesa sul laboratorio** dal giro quotidiano
+    del 5 dicembre: sugli stessi candidati e con lo stesso k si calcolano la scelta vecchia e la nuova, si apre l'unione
+    (budget alzato quanto serve, circa 0,05 $ in più) e si contano contributi, coperture e scarti di ciascuna
+    (`reports/prove/ab-titoli/ia-matematica-DATA.json`). Misura la scelta in un giro, non l'effetto che si somma di giro
+    in giro (le pagine buone generano le ricerche successive): per quello servirebbe un nodo rifatto da zero con il
+    metodo nuovo (alcuni dollari, decide la redazione). Il nodo attuale, Navier-Stokes compreso, è frutto del metodo
+    vecchio; la ricerca in chat è rimasta alla pipeline (decisione del 27-28 novembre), con 3 pagine proposte da Claude
+    in chat (`proposte-chat.json`); la prova A/B misura solo la pipeline.
 
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
