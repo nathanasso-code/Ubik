@@ -913,6 +913,18 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
 | GNews | 49,99 € al mese |
 | Aperture del giudice (misura del 4 dicembre, giro quotidiano del laboratorio; dal 4 dicembre sera, con l'accordo della redazione, 250 pagine a giro nei nodi quotidiani e 300 nei settimanali, budget del giudice 0,5 $) | 120 pagine aperte in 137 secondi, 93 giudicate per 0,0097 $ (circa 0,0001 $ a pagina, un terzo della stima di 0,0003); il tetto in dollari del giudice conta 0,0015 $ a pagina, quindi con 0,30 $ ammette 200 pagine e il limite vero è `candidati_per_giro` (120). Ogni 100 aperture in più al giorno: circa 0,01 $ di modello e 2 minuti di GitHub (circa 0,4 $ al mese oltre la quota). Il voto sui titoli: circa 0,005 $ ogni 1.000 titoli |
 
+### 8.1a La spesa dopo i tagli (4 dicembre, sera)
+
+Con i giri ridotti al nodo della matematica, alla raccolta di IA e scienza e ai feed dei siti. **OpenRouter**: credito
+caricato 70 $, usati 63,95 $, restano circa 6 $; dicembre fino al 4: 0,31 $ (0,06 $ il 4), cioè circa 2-3 $ al mese
+con il solo giro quotidiano. I 46,65 $ di novembre venivano quasi tutti dai giri a richiesta (catene profonde, moduli
+scritti dai modelli forti, banchi di prova), non dal calendario. **Exa**: 2.483 ricerche a novembre, 60 dal 1° al 4
+dicembre, circa 20 al giorno dal giro quotidiano (2-4 $ al mese). **Tavily**: piano mensile di 30 $ con 5.000 crediti;
+a novembre 1.462 crediti usati, a dicembre 5: oggi è il complemento di Exa e il piano è quasi inutilizzato (a consumo
+costerebbe circa 1 $ al mese: da verificare le condizioni sul sito). **GNews**: abbonamento sospeso dalla redazione il 4
+dicembre; la raccolta non lo chiama più. **GitHub**: circa 45 minuti al giorno (raccolta 10, siti 2, giro quotidiano
+circa 30), circa 1.350 al mese. Totale atteso, senza Tavily: circa 5-7 $ al mese più i giri a richiesta.
+
 ### 8.2 Stime a regime (28 novembre)
 
 Con 2-3 nodi nuovi al giorno le quote gratuite non contano. Prima dei tagli: un nodo nuovo (ricerca della pipeline,
@@ -1111,7 +1123,7 @@ richiesta; quando una decisione è presa, la funzione diventa il comportamento n
 | Interruttore | Dove | Stato | Che cosa fa | Quando si decide |
 | --- | --- | --- | --- | --- |
 | Voto del modello sui titoli nel giudice | `voto_titoli` in `registry/nodi-attivi.json` (`ab`, `1`) | prova A/B sul laboratorio dal 5 dicembre; spento sugli altri nodi | prima delle corsie il modello vota la pertinenza dal titolo; in ogni corsia si apre prima per voto (7b) | dopo i risultati della prova: se conferma, normale per tutti i nodi |
-| GNews: prendere tutto, aprire poco | `"triage": true` per fonte in `registry/gnews-ai.json` | spento | tutte le pagine dei risultati GNews, il modello vota titolo e descrizione, si apre solo chi passa (7b) | redazione: prova di una settimana sulla ricerca inglese sull'IA (spesa nuova, minuti) |
+| GNews: prendere tutto, aprire poco | `"triage": true` per fonte in `registry/gnews-ai.json` | spento; abbonamento sospeso il 4 dicembre e GNews tolto dalla raccolta | tutte le pagine dei risultati GNews, il modello vota titolo e descrizione, si apre solo chi passa (7b) | redazione: prova di una settimana sulla ricerca inglese sull'IA (spesa nuova, minuti) |
 | Il giornale con le fonti in prova | `tiers=approved` nel calendario di `daily.yml` | dal 9 novembre solo fonti approvate | con `tiers` più largo entrano le fonti in prova, GNews compreso | redazione: prima sulla settimana chiusa (7b) |
 | Aprire tutti i risultati dei motori | `tutti` in `runs/catena.request` (`JUDGE_ALL_ENGINES`, `ARCHIVE_PERTINENT`) | solo a richiesta; i giri quotidiani e settimanali no | apre ogni pagina dei motori, che non si può conservare, e archivia le pertinenti (6.4, 6.10) | la decisione del 28 novembre dice «aprire tutti i risultati»: da confermare se vale anche per i giri automatici (minuti) |
 | I segnali nella selezione del giornale | `segnali` in `select_ai_week` | calcolati, non usati | credibilità, diffusione e corsie anche per le notizie della settimana (6.4) | redazione: quota per gli outsider in prima pagina |
