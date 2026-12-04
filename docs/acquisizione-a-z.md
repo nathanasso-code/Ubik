@@ -1096,7 +1096,7 @@ giri a calendario, a volte di ore, e ne salta alcuni.
 
 | Quando | Che cosa (`ubik-corpus`, salvo dove detto) | Servizi a pagamento | Stato |
 | --- | --- | --- | --- |
-| Ogni giorno 5:23 | Raccolta (`collect.yml`): feed dei registri dell'IA e della scienza, social, fonti in prova, newsletter, Telegram | nessuno | attivo, una volta al giorno (prima due), circa 47 minuti; GNews tolto con l'abbonamento |
+| Ogni giorno 5:23 | Raccolta (`collect.yml`): feed dei registri dell'IA e della scienza, social, fonti in prova, newsletter; Telegram solo a richiesta (i nodi lo cercano da sé quando si aggiornano o nascono: via `telegram` dello scout, `telegram_voices.py`) | nessuno | attivo, una volta al giorno; GNews tolto con l'abbonamento |
 | Ogni giorno 4:23 | Feed dei siti approvati, canali degli autori, Mastodon, anagrafe (`sites.yml`; le parti a pagamento solo a richiesta) | nessuno | attivo, circa 2 minuti |
 | Ogni giorno 5:17 | Giro quotidiano del nodo della matematica (`settimana.yml`): persone, piano, scout, giudice (250 pagine; prova A/B del voto sui titoli), riferimenti, voci, archivio, bilancio, bozza, decisioni, integrazione | Exa, Tavily, DeepSeek; tetto 1 $ al giorno | attivo |
 | Sabato 3:41 | Giro settimanale dei nodi attivi (fair use, data center, contenuti pubblicati, Nord Stream) e approvazioni | Exa, Tavily, DeepSeek | sospeso (`settimanale_automatico` false in `nodi-attivi.json`) |
@@ -1107,7 +1107,9 @@ giri a calendario, a volte di ore, e ne salta alcuni.
 | Quando cambiano i candidati | Controllo delle fonti candidate (`check-feeds.yml`) | nessuno | attivo |
 
 Si riaccendono quando il sito sarà fruibile o quando sarà il momento di controllare gli automatismi. La raccolta resta
-quotidiana per tutte le sezioni: costruisce l'archivio delle fonti, che non si recupera dopo (decisione del 4 dicembre).
+quotidiana: costruisce l'archivio delle fonti, che non si recupera dopo (decisione del 4 dicembre). Telegram è fuori dal
+calendario: i canali approvati in automatico fallivano per un campo mancante e venivano riletti da capo ogni giorno
+(38 dei 47 minuti di una raccolta); corretto il 4 dicembre.
 
 Scrivere una riga nel file di richiesta (un commento sotto, senza parole che siano anche opzioni) e spingerla su
 `main` di `ubik-corpus`:
