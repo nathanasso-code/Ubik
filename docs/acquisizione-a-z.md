@@ -1104,6 +1104,18 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     vecchio; la ricerca in chat è rimasta alla pipeline (decisione del 27-28 novembre), con 3 pagine proposte da Claude
     in chat (`proposte-chat.json`); la prova A/B misura solo la pipeline.
 
+**Interruttori da decidere** (4 dicembre: l'unico elenco delle funzioni costruite e non accese, o accese solo a
+richiesta; quando una decisione è presa, la funzione diventa il comportamento normale e la riga si toglie)
+
+| Interruttore | Dove | Stato | Che cosa fa | Quando si decide |
+| --- | --- | --- | --- | --- |
+| Voto del modello sui titoli nel giudice | `voto_titoli` in `registry/nodi-attivi.json` (`ab`, `1`) | prova A/B sul laboratorio dal 5 dicembre; spento sugli altri nodi | prima delle corsie il modello vota la pertinenza dal titolo; in ogni corsia si apre prima per voto (7b) | dopo i risultati della prova: se conferma, normale per tutti i nodi |
+| GNews: prendere tutto, aprire poco | `"triage": true` per fonte in `registry/gnews-ai.json` | spento | tutte le pagine dei risultati GNews, il modello vota titolo e descrizione, si apre solo chi passa (7b) | redazione: prova di una settimana sulla ricerca inglese sull'IA (spesa nuova, minuti) |
+| Il giornale con le fonti in prova | `tiers=approved` nel calendario di `daily.yml` | dal 9 novembre solo fonti approvate | con `tiers` più largo entrano le fonti in prova, GNews compreso | redazione: prima sulla settimana chiusa (7b) |
+| Aprire tutti i risultati dei motori | `tutti` in `runs/catena.request` (`JUDGE_ALL_ENGINES`, `ARCHIVE_PERTINENT`) | solo a richiesta; i giri quotidiani e settimanali no | apre ogni pagina dei motori, che non si può conservare, e archivia le pertinenti (6.4, 6.10) | la decisione del 28 novembre dice «aprire tutti i risultati»: da confermare se vale anche per i giri automatici (minuti) |
+| I segnali nella selezione del giornale | `segnali` in `select_ai_week` | calcolati, non usati | credibilità, diffusione e corsie anche per le notizie della settimana (6.4) | redazione: quota per gli outsider in prima pagina |
+| Ricerche per testata nello scout | `SCOUT_OUTLETS` in `catena.yml` e `settimana.yml` | spente | ricerche del caso dentro le testate seguite | tecnico: costo e resa da misurare se servono |
+
 **Da fare, registro unico e temi**
 8. I raccoglitori sul registro unico, uno alla volta: siti, poi autori e canali, poi i topic delle Matrici.
 9. Un tema per le 374 fonti seguite che non ne hanno; per ogni nodo nuovo, il suo tema.
