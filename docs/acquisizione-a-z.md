@@ -911,19 +911,15 @@ Esempio completo: `ubik-corpus/reports/nodi/ia-matematica/chat/`.
 | Brave | Senza credito; i termini vietano di conservare i risultati senza un piano apposito |
 | GitHub Actions | 0,006 $ al minuto oltre la quota (runner sul computer della redazione 0,002 $ dal 1° marzo 2026); minuti di novembre circa 4.300 |
 | GNews | 49,99 € al mese |
-| Aperture del giudice (misura del 4 dicembre, giro quotidiano del laboratorio; dal 4 dicembre sera, con l'accordo della redazione, 250 pagine a giro nei nodi quotidiani e 300 nei settimanali, budget del giudice 0,5 $) | 120 pagine aperte in 137 secondi, 93 giudicate per 0,0097 $ (circa 0,0001 $ a pagina, un terzo della stima di 0,0003); il tetto in dollari del giudice conta 0,0015 $ a pagina, quindi con 0,30 $ ammette 200 pagine e il limite vero è `candidati_per_giro` (120). Ogni 100 aperture in più al giorno: circa 0,01 $ di modello e 2 minuti di GitHub (circa 0,4 $ al mese oltre la quota). Il voto sui titoli: circa 0,005 $ ogni 1.000 titoli |
+| Aperture del giudice | circa 0,0001 $ a pagina giudicata e 2 minuti ogni 100 pagine (misura del 4 dicembre); dal 4 dicembre 250 pagine a giro nei nodi quotidiani e 300 nei settimanali, budget del giudice 0,5 $ |
 
-### 8.1a La spesa dopo i tagli (4 dicembre, sera)
+### 8.1a La spesa dopo i tagli (4 dicembre)
 
-Con i giri ridotti al nodo della matematica, alla raccolta di IA e scienza e ai feed dei siti. **OpenRouter**: credito
-caricato 70 $, usati 63,95 $, restano circa 6 $; dicembre fino al 4: 0,31 $ (0,06 $ il 4), cioè circa 2-3 $ al mese
-con il solo giro quotidiano. I 46,65 $ di novembre venivano quasi tutti dai giri a richiesta (catene profonde, moduli
-scritti dai modelli forti, banchi di prova), non dal calendario. **Exa**: 2.483 ricerche a novembre, 60 dal 1° al 4
-dicembre, circa 20 al giorno dal giro quotidiano (2-4 $ al mese). **Tavily**: piano mensile di 30 $ con 5.000 crediti;
-a novembre 1.462 crediti usati, a dicembre 5: oggi è il complemento di Exa e il piano è quasi inutilizzato (a consumo
-costerebbe circa 1 $ al mese: da verificare le condizioni sul sito). **GNews**: abbonamento sospeso dalla redazione il 4
-dicembre; la raccolta non lo chiama più. **GitHub**: circa 45 minuti al giorno (raccolta 10, siti 2, giro quotidiano
-circa 30), circa 1.350 al mese. Totale atteso, senza Tavily: circa 5-7 $ al mese più i giri a richiesta.
+Decisioni della redazione: restano il giro quotidiano del nodo della matematica, la raccolta quotidiana e i feed dei
+siti; sono sospesi il giro del sabato degli altri nodi, il giornale del lunedì, il registro dei link, il controllo di
+copertura e l'abbonamento GNews (11). Spesa attesa circa 5-7 $ al mese più i giri a richiesta: i 46,65 $ di modelli di
+novembre venivano quasi tutti da questi ultimi. Pista: Tavily, piano da 30 $ al mese quasi inutilizzato, a consumo o
+su un piano più piccolo (da verificare sul sito). Avviso quando il credito OpenRouter scende sotto i 2 $.
 
 ### 8.2 Stime a regime (28 novembre)
 
@@ -998,124 +994,24 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     per diffusione). Le corsie nel giornale (6.4), con la redazione. I post social nei nodi: oggi entrano solo se
     citati nel testo di un modulo; nel margine non hanno posto (da decidere con la redazione).
 
-7b. **GNews e la scelta delle pagine da aprire (3 dicembre, prossimo lavoro).** GNews è sfruttato all'1,5% della
-    quota (1.1) e ridotto alla radice dal codice: della ricerca inglese sull'IA si chiedono 100 articoli su 2.000-2.500
-    per finestra, la raccolta ne tiene i primi 40 nuovi per il tetto per fonte, e il giornale non li vede perché gira
-    con le sole fonti approvate dal 9 novembre (scelta per la misura di base, mai rivista). Il vincolo vero è aprire le
-    pagine (tempo e minuti di GitHub), non le richieste. Proposta: prendere tutto, aprire poco (titolo, descrizione e
-    testata di tutti gli articoli; doppioni e aggregatori via dal codice; il modello economico giudica e si aprono solo
-    le pagine che passano); ricerche orientate per ambito del giornale e per nodo al posto di quella larga; GNews come
-    motore nei giri dei nodi; il giornale di nuovo con le fonti in prova, provato prima sulla settimana chiusa.
-    **Il test prima di decidere come scegliere** (richiesta della redazione: quanto conta il titolo, quanto è affidabile
-    il giudizio sul titolo, che cosa si perde): sui circa 3.000 articoli GNews già aperti e conservati con il testo
-    (nessuna apertura nuova), per due o tre argomenti (un nodo, per esempio i data center, e un ambito del giornale,
-    per esempio il diritto d'autore): (a) il modello economico giudica la pertinenza dal solo titolo, poi da titolo e
-    descrizione, poi con la testata; (b) lo stesso modello giudica il testo intero, con la frase pertinente ritrovata
-    nel testo; (c) Claude legge una sessantina di testi, tutti quelli pertinenti nel testo ma scartati dal titolo più
-    un campione degli accordi, e giudica sia il titolo sia il testo, per misurare entrambi i giudizi del modello. Ne
-    escono: quanti articoli pertinenti hanno un titolo che li farebbe scartare, quanto aggiunge la descrizione, e che
-    cosa hanno in comune quelli persi (testata, quota dei suoi articoli pertinenti all'argomento, sezione nell'indirizzo,
-    lingua). Da lì un punteggio di apertura (giudizio sul titolo e sulla descrizione più il peso della testata
-    sull'argomento) con la soglia scelta per un richiamo dato (per esempio il 90% dei pertinenti) al minimo di aperture.
-    Costo stimato: pochi decimi di dollaro, tutto in modello economico, oltre alla lettura di Claude.
-    **Risultato del test (3 dicembre sera)** (`tools/gnews_open_test.py`, `runs/judge.request apertura_gnews`;
-    analisi `tools/gnews_open_analysis.py`; dati in `reports/prove/gnews-apertura/`). 2.886 articoli, due argomenti: il
-    nodo dei data center (domanda del nodo più perimetro) e l'ambito del diritto d'autore. Spesa misurata 0,12 $, 18
-    minuti. Voti da 0 a 3; pertinente = 2 o 3 sul testo (primi 1.200 parole) con la frase ritrovata. Data center: 369
-    pertinenti (12,8%); dal titolo con voto almeno 1 si aprono 507 articoli e si prende il 90%; con la descrizione 542 e
-    il 93,8%; la testata data al modello non cambia nulla (546, 93,8%). Diritto d'autore: 33 pertinenti (1,1%: la
-    ricerca GNews è sull'IA in generale e sull'energia); titolo 126 aperture e 87,9%, con la descrizione 96 e 93,9%.
-    Aprire chi passa su titolo e descrizione per almeno uno dei due argomenti: 636 articoli su 2.886 (22%). La
-    descrizione recupera circa metà dei persi dal titolo (19 su 37 e 3 su 4). In italiano il titolo perde di più (data
-    center: preso il 67% dal titolo, 81% con la descrizione, contro il 92% e il 95% in inglese). **La lettura di Claude**
-    (41 persi dal titolo più 23 accordi e falsi positivi): dei 37 persi sui data center solo una decina sono davvero
-    pertinenti (la causa di Missoula sotto un titolo muto, la lettera dei lettori, la legge che accelera i data center, i
-    test britannici sulle comunità, i riepiloghi giornalieri con una voce sul tema); gli altri sono pezzi di borsa e di
-    economia con una frase sui referendum: il giudizio sul testo è largo (2 a una menzione con un dato), quindi il
-    richiamo vero del titolo è più alto di quello misurato. Diritto d'autore: 3 persi su 4 veri (diritti sulla propria
-    immagine via diritto d'autore, accordi di VerticalScope con i laboratori dentro una trimestrale, la legge italiana
-    sulle opere fatte con l'IA). Gli accordi del campione sono giusti; alcuni «pertinenti» sono energia per i data center
-    senza comunità (il perimetro del nodo va stretto meglio nel prompt). 13 testi di swissinfo e altri sono menu, non
-    articoli (errore di estrazione, non del titolo). **Che cosa hanno in comune i persi**: pezzi di finanza, opinione e
-    riepiloghi in cui il tema è un paragrafo; testate generaliste o economiche (livemint, quotidiano.net, techstartups);
-    il peso della testata sull'argomento è basso (mediana 0,09 contro 0,18 dei pertinenti presi); le sezioni
-    nell'indirizzo non distinguono nulla. **Punteggio di apertura proposto**: voto su titolo e descrizione più a × peso
-    della testata (quota dei suoi articoli pertinenti all'argomento, lisciata, senza l'articolo stesso). Al 90% di
-    richiamo il peso della testata con a = 2 fa risparmiare poco (480 aperture contro 507 del solo titolo e 542 di
-    titolo e descrizione); conviene la regola semplice: si apre ogni articolo con voto almeno 1 su titolo e descrizione,
-    per qualunque argomento attivo, e il peso della testata si tiene solo per ordinare le aperture quando il tempo non
-    basta. Da decidere con la redazione; dopo vengono le altre proposte del 7b.
-    **«Prendere tutto, aprire poco»: il codice (3 dicembre, sera, spento)** (`tools/gnews_triage.py`, chiamato da
-    `tools/collect.py`). Per una fonte GNews con `"triage": true`: si tolgono i già visti, il modello economico dà il voto
-    a titolo e descrizione di ogni articolo nuovo per tutti gli argomenti attivi (i cinque ambiti del giornale e i nodi
-    di `nodi-attivi.json`), si aprono solo quelli con voto almeno 1, dal voto più alto, fino a `open_max` (120 di
-    partenza); gli scartati non si conservano (solo i conteggi nel log); un lotto fallito passa intero; nel record resta
-    il voto (`apertura`). Oggi nessuna fonte ha l'interruttore acceso. **Misure di oggi** (log della raccolta): un giro al
-    giorno, 8 richieste, circa 170 articoli visti e 100 aperti, mentre la sola ricerca inglese sull'IA ne ha 2.200-3.200
-    per finestra. **Stima con tutto** (un giro al giorno): circa 150 richieste su 1.000, 3.500 titoli giudicati (circa
-    90 chiamate, intorno a 1 $ al mese), aperture al 22% circa 770 al giorno contro 100: è il costo vero, perché GNews sta
-    in un solo gruppo della raccolta e le pagine si aprono una dopo l'altra (ordine di 25 minuti in più al giorno, circa
-    4-5 $ al mese di minuti oltre la quota). **Proposta di prova**: accendere solo `g-en-ia` con `pages` 40 e `open_max`
-    150 per una settimana, misurando minuti, spesa e pertinenti in più; la redazione decide (spesa nuova).
-    **La prova sui nodi (3 dicembre, notte)** (`tools/title_bench_node.py`, `runs/judge.request titoli_nodo=NODO`;
-    `reports/prove/titoli-nodo/`). Domanda della redazione: il criterio vale per ogni raccoglitore? Sulle 2.293 pagine del
-    nodo della matematica già giudicate sul testo (928 contributi, 95 coperture, 1.130 scarti; escluse le «da leggere»),
-    il modello economico ha dato un voto da 0 a 3 dal solo titolo e indirizzo: 0,009 $, nessuna apertura. **A parità di
-    aperture il modello sceglie molto meglio dell'ordine del codice** (`rank_score`): sul primo quarto 360 contributi
-    contro 235, sulla metà 716 contro 442, sui tre quarti 911 contro 728; l'ordine del codice, dentro le pagine che ha già
-    tenuto, non fa meglio del caso (i suoi segnali misurano credibilità e diffusione, non la pertinenza). Con voto almeno 1
-    si aprono 1.577 pagine su 2.293, si prendono 906 contributi su 928 (98%) e si evitano 680 scarti su 1.130. La regola
-    a parole del codice prima del 28 novembre ne apriva 1.281 e prendeva 726 contributi (78%). Navier-Stokes (90 pagine):
-    52 contributi, il modello li prende tutti, le parole 38. Per tipo e per via il modello prende almeno il 94% in ogni
-    gruppo (studi 151 su 161, documenti primari 107 su 111, riferimenti 104 su 110). I 22 contributi persi: articoli
-    matematici senza parole sull'IA nel titolo (zenodo, aiXiv, arXiv), schede di vulnerabilità, un post di Tao sul blowup
-    di Eulero. Limite: le pagine sono quelle che il codice aveva già tenuto e il giudice aperto; le scartate dal codice
-    non hanno un giudizio sul testo. **Proposta**: nei nodi il giudice apre prima per voto del modello sul titolo (da 1
-    in su), e dentro lo stesso voto valgono corsie, credibilità e diffusione; lo stesso passo per GNews (sopra) e per
-    ogni raccoglitore che non può aprire tutto. Da decidere con la redazione.
-    **L'archivio** (domanda della redazione, 3 dicembre): resta legato al giudizio. `tools/archive_node.py` conserva con
-    il testo solo le pagine contributo e copertura (con `tutti`, le pertinenti), dopo ogni giro di catena, scout,
-    settimana e siti: oggi 1.324 pagine per la matematica, 586 per i data center, 288 per il fair use. Le pagine non
-    aperte o scartate non entrano; dei risultati dei motori resta solo l'impronta. Aprire tutto solo per archiviare non è
-    in vigore: la decisione del 28 novembre è aprire tutti i risultati delle API e archiviare tutto ciò che è pertinente
-    (6.10), e si applica solo con `tutti` nella richiesta.
-    **Gli scarti in archivio (4 dicembre, in vigore, redazione)**: il giudice tiene in memoria il testo di ogni pagina
-    che apre; a fine giro le pagine scarto, copia e ripresa vanno in `corpus/scarti/NODO/` con banda, tipo e pertinenza
-    (archivio «scarti» della ricerca proprietaria), senza un secondo download e senza minuti in più; i testi delle pagine
-    buone passano ad `archive_node.py` attraverso `scout-transient/NODO-texts.json`, che prima le riscaricava tutte.
-    **Le pagine mai aperte del laboratorio (4 dicembre)** (`tools/lab_title_test.py`, `runs/judge.request prova_lab=NODO`,
-    `reports/prove/titoli-nodo/ia-matematica-inedite-e-tipo.json`; 0,027 $ misurati, più circa 0,01 $ di un primo giro
-    con le risposte del modello troncate). Dei 532 candidati che il giudice non aveva mai aperto il modello, dal titolo,
-    ne vota 166 con 2 o 3: aperti e giudicati dal giudice del nodo, 62 contributi e 16 coperture (33 non leggibili); dei
-    25 di controllo con voto 0 nessun contributo. Tolti i 13 già giudicati con un altro indirizzo, **49 contributi nuovi**,
-    circa 45 distinti (il 5% in più sui 928 del nodo): tra questi «Navier-Stokes lost in translation» (stateofproof), il
-    repository di OpenAI su Navier-Stokes ed Eulero, la notizia del blowup rivendicato per Navier-Stokes senza forzante,
-    tre post di Scott Aaronson («The Mathocalypse»), Asterisk sull'automazione della matematica, il baco del kernel di
-    Lean (CVE-2026-72711) e le correzioni nel repository di Lean. Alcuni sono home page di progetti (mathandai.org,
-    icarm.io) che il giudice ha premiato: da rivedere a mano. 22 dei contributi erano tenuti dal codice ma mai entrati nel
-    budget, 8 scartati dal codice, 32 mai passati dalla classifica. **Il tipo di pagina dal titolo non funziona**: sulle
-    2.217 pagine giudicate il modello indovina il tipo nel 47% dei casi (notizie 81%, analisi 31%, studi 31%, opinioni
-    35%, SEO 4%) e le pagine derivate quasi mai (41 su 218, con 253 falsi allarmi): le corsie restano su credibilità e
-    diffusione, il modello serve solo alla pertinenza. **L'affidabilità dei siti dal giudizio** (proposta della redazione,
-    misura del 4 dicembre su tutti i nodi): 4.129 siti, 1.057 con almeno tre pagine giudicate, 324 mai utili; ma tra questi
-    ci sono SEC, PubMed, Reuters, New York Times, Bloomberg, Wall Street Journal e Nature, scartati perché il testo era
-    chiuso o fuori tema per quel nodo, non perché inaffidabili. Il dato serve come utilità del sito per tema, contata
-    solo sulle pagine lette per intero, per ordinare i feed di quel tema, non come credibilità e mai per escludere.
-    **Il metodo nuovo nel giudice e la prova A/B (4 dicembre, sera)**. Nei nodi oggi il codice toglie le pagine inutili,
-    le ordina con i suoi segnali (parole del caso, credibilità, diffusione, vie) e le divide in tre corsie (45/30/25); il
-    giudice apre le prime di ogni corsia finché il budget basta. Il metodo nuovo aggiunge un passo prima delle corsie: il
-    modello dà un voto da 0 a 3 a titolo e indirizzo di ogni pagina tenuta (circa un centesimo per 2.000 titoli); le
-    pagine con voto 0 non si aprono e in ogni corsia si va prima per voto, poi per l'ordine di oggi. Tutto il resto resta
-    uguale. Nel codice: `JUDGE_TITLE_GRADE` (`1` metodo nuovo, `ab` prova), per nodo da `voto_titoli` in
-    `registry/nodi-attivi.json`, letto dal giro quotidiano (`settimana.yml`); `signals.pick(..., first=)`;
-    `title_grades` e `ab_report` in `tools/judge_candidates.py`. **Prova A/B accesa sul laboratorio** dal giro quotidiano
-    del 5 dicembre: sugli stessi candidati e con lo stesso k si calcolano la scelta vecchia e la nuova, si apre l'unione
-    (budget alzato quanto serve, circa 0,05 $ in più) e si contano contributi, coperture e scarti di ciascuna
-    (`reports/prove/ab-titoli/ia-matematica-DATA.json`). Misura la scelta in un giro, non l'effetto che si somma di giro
-    in giro (le pagine buone generano le ricerche successive): per quello servirebbe un nodo rifatto da zero con il
-    metodo nuovo (alcuni dollari, decide la redazione). Il nodo attuale, Navier-Stokes compreso, è frutto del metodo
-    vecchio; la ricerca in chat è rimasta alla pipeline (decisione del 27-28 novembre), con 3 pagine proposte da Claude
-    in chat (`proposte-chat.json`); la prova A/B misura solo la pipeline.
+7b. **Quali pagine aprire (3-4 dicembre).** Il criterio vale per ogni raccoglitore che non può aprire tutto.
+    **Decisioni**: il modello economico dà un voto da 0 a 3 a titolo e indirizzo (o descrizione) di ogni pagina
+    trovata; le pagine con voto 0 non si aprono; nelle corsie si va prima per voto, poi per credibilità e diffusione
+    (le corsie restano, perché dal titolo il modello non indovina il tipo di pagina né le copie). In prova A/B sul giro
+    quotidiano del laboratorio dal 5 dicembre (`voto_titoli` in `registry/nodi-attivi.json`, risultati in
+    `reports/prove/ab-titoli/`); se conferma, diventa normale per tutti i nodi. Aperture portate a 250 a giro nei nodi
+    quotidiani e 300 nei settimanali, con il budget del giudice a 0,5 $ (una pagina costa circa 0,0001 $ di modello).
+    Le pagine scartate dal giudice si archiviano con il testo già scaricato (`corpus/scarti/NODO/`), senza minuti in
+    più. Abbonamento GNews sospeso dalla redazione; il codice «prendere tutto, aprire poco» resta pronto e spento.
+    **Perché** (le prove, con i dati in `reports/prove/gnews-apertura/` e `reports/prove/titoli-nodo/`): sugli articoli
+    GNews il voto su titolo e descrizione prende il 94% dei pertinenti aprendo il 22% delle pagine, e batte le parole
+    sui temi larghi (diritto d'autore 94% contro 61%); sulle 2.293 pagine già giudicate del laboratorio, a parità di
+    aperture, sceglie molto meglio dell'ordine del codice (metà delle pagine: 716 contributi contro 442); delle 532
+    pagine trovate e mai aperte, quelle votate 2 o 3 hanno dato 49 contributi nuovi (tre su Navier-Stokes), quelle
+    votate 0 nessuno. **Piste**: un nodo rifatto da zero con il metodo nuovo, per misurare l'effetto sulle ricerche dei
+    giri successivi (alcuni dollari, decide la redazione); portare nel nodo della matematica i 49 contributi nuovi dopo
+    una revisione; l'utilità di un sito per tema (quota di contributi tra le sue pagine lette per intero) per ordinare i
+    feed, mai per escludere; ricerche GNews mirate per ambito e per nodo, se l'abbonamento torna.
 
 **Interruttori da decidere** (4 dicembre: l'unico elenco delle funzioni costruite e non accese, o accese solo a
 richiesta; quando una decisione è presa, la funzione diventa il comportamento normale e la riga si toglie)
@@ -1200,7 +1096,7 @@ giri a calendario, a volte di ore, e ne salta alcuni.
 
 | Quando | Che cosa (`ubik-corpus`, salvo dove detto) | Servizi a pagamento | Stato |
 | --- | --- | --- | --- |
-| Ogni giorno 5:23 | Raccolta (`collect.yml`): feed dei registri dell'IA e della scienza, social, fonti in prova, GNews, newsletter; Telegram solo a richiesta | GNews (abbonamento) | attivo, una volta al giorno (prima due); circa 10 minuti |
+| Ogni giorno 5:23 | Raccolta (`collect.yml`): feed dei registri dell'IA e della scienza, social, fonti in prova, newsletter, Telegram | nessuno | attivo, una volta al giorno (prima due), circa 47 minuti; GNews tolto con l'abbonamento |
 | Ogni giorno 4:23 | Feed dei siti approvati, canali degli autori, Mastodon, anagrafe (`sites.yml`; le parti a pagamento solo a richiesta) | nessuno | attivo, circa 2 minuti |
 | Ogni giorno 5:17 | Giro quotidiano del nodo della matematica (`settimana.yml`): persone, piano, scout, giudice (250 pagine; prova A/B del voto sui titoli), riferimenti, voci, archivio, bilancio, bozza, decisioni, integrazione | Exa, Tavily, DeepSeek; tetto 1 $ al giorno | attivo |
 | Sabato 3:41 | Giro settimanale dei nodi attivi (fair use, data center, contenuti pubblicati, Nord Stream) e approvazioni | Exa, Tavily, DeepSeek | sospeso (`settimanale_automatico` false in `nodi-attivi.json`) |
@@ -1210,11 +1106,8 @@ giri a calendario, a volte di ore, e ne salta alcuni.
 | Martedì 5:17 | Repository pubblico: corpus UCDP sull'Ucraina (`refresh-ucdp.yml`) | nessuno | attivo |
 | Quando cambiano i candidati | Controllo delle fonti candidate (`check-feeds.yml`) | nessuno | attivo |
 
-Si riaccendono quando il sito sarà fruibile o quando sarà il momento di controllare gli automatismi. Minuti misurati a
-fine novembre (30 giri per flusso): raccolta 1.514, siti 1.354 (quasi tutti dai giri a richiesta: quello a calendario
-dura 2 minuti), nodi 1.630. Una raccolta completa dura 47 minuti, di cui 38 per i 181 canali Telegram (9 voci nuove il
-4 dicembre); IA e scienza circa 10.
-Tutto il resto parte solo da un file `runs/*.request` (tabella sotto).
+Si riaccendono quando il sito sarà fruibile o quando sarà il momento di controllare gli automatismi. La raccolta resta
+quotidiana per tutte le sezioni: costruisce l'archivio delle fonti, che non si recupera dopo (decisione del 4 dicembre).
 
 Scrivere una riga nel file di richiesta (un commento sotto, senza parole che siano anche opzioni) e spingerla su
 `main` di `ubik-corpus`:
