@@ -1016,15 +1016,16 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     il metodo vecchio li ha aperti tutti (22 contributi) e il nuovo solo i 63 con voto almeno 1 (20 contributi, 65 scarti
     in meno); i 2 persi sono un articolo matematico senza l'IA nel titolo e una scheda di vulnerabilità. Con meno
     candidati che aperture il voto fa solo risparmiare; il guadagno c'è quando i candidati superano le aperture (prova
-    sulle 532 pagine mai aperte: 49 contributi). **Proposta**: il voto decide l'ordine, non l'esclusione: si apre prima
-    chi ha voto 1-3, poi, se le aperture lo consentono, anche il voto 0 nell'ordine di oggi (`voto_titoli` = `1`).
+    sulle 532 pagine mai aperte: 49 contributi). **Decisione (5 dicembre)**: il voto decide l'ordine, non l'esclusione,
+    ed è il comportamento normale del giudice in ogni giro: prima le pagine con voto 1-3, poi, se le aperture lo
+    consentono, anche quelle con voto 0 nell'ordine delle corsie (`voto_titoli` in `registry/nodi-attivi.json`: `0` lo
+    spegne per un nodo, `ab` rifà la prova).
 
 **Interruttori da decidere** (4 dicembre: l'unico elenco delle funzioni costruite e non accese, o accese solo a
 richiesta; quando una decisione è presa, la funzione diventa il comportamento normale e la riga si toglie)
 
 | Interruttore | Dove | Stato | Che cosa fa | Quando si decide |
 | --- | --- | --- | --- | --- |
-| Voto del modello sui titoli nel giudice | `voto_titoli` in `registry/nodi-attivi.json` (`ab`, `1`) | prova A/B sul laboratorio (`ab`), al prossimo giro lanciato a mano; spento sugli altri nodi | prima delle corsie il modello vota la pertinenza dal titolo; in ogni corsia si apre prima per voto (7b) | dopo i risultati della prova: se conferma, normale per tutti i nodi |
 | GNews: prendere tutto, aprire poco | `"triage": true` per fonte in `registry/gnews-ai.json` | spento; abbonamento sospeso il 4 dicembre e GNews tolto dalla raccolta | tutte le pagine dei risultati GNews, il modello vota titolo e descrizione, si apre solo chi passa (7b) | redazione: prova di una settimana sulla ricerca inglese sull'IA (spesa nuova, minuti) |
 | Il giornale con le fonti in prova | `tiers=approved` nel calendario di `daily.yml` | dal 9 novembre solo fonti approvate | con `tiers` più largo entrano le fonti in prova, GNews compreso | redazione: prima sulla settimana chiusa (7b) |
 | Aprire tutti i risultati dei motori | `tutti` in `runs/catena.request` (`JUDGE_ALL_ENGINES`, `ARCHIVE_PERTINENT`) | solo a richiesta; i giri quotidiani e settimanali no | apre ogni pagina dei motori, che non si può conservare, e archivia le pertinenti (6.4, 6.10) | la decisione del 28 novembre dice «aprire tutti i risultati»: da confermare se vale anche per i giri automatici (minuti) |
@@ -1063,6 +1064,7 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 5 dicembre: il voto del modello sui titoli decide l'ordine delle pagine da aprire in ogni giro dei nodi (7b).
 - 5 dicembre: i nodi si scrivono e si completano in chat da Claude, ora e in futuro per quanto possibile; la creazione
   automatica del nodo si sviluppa in parallelo e servirà in parte. Nessun giro di nodo a calendario: i giri di
   acquisizione si lanciano a mano quando si lavora sul nodo (`runs/settimana.request quotidiano nodes=…` o
