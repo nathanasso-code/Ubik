@@ -1012,6 +1012,12 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
     giri successivi (alcuni dollari, decide la redazione); portare nel nodo della matematica i 49 contributi nuovi dopo
     una revisione; l'utilità di un sito per tema (quota di contributi tra le sue pagine lette per intero) per ordinare i
     feed, mai per escludere; ricerche GNews mirate per ambito e per nodo, se l'abbonamento torna.
+    **Esito della prova A/B (5 dicembre, giro a mano)**: 145 candidati nuovi, meno delle 250 aperture del giro, quindi
+    il metodo vecchio li ha aperti tutti (22 contributi) e il nuovo solo i 63 con voto almeno 1 (20 contributi, 65 scarti
+    in meno); i 2 persi sono un articolo matematico senza l'IA nel titolo e una scheda di vulnerabilità. Con meno
+    candidati che aperture il voto fa solo risparmiare; il guadagno c'è quando i candidati superano le aperture (prova
+    sulle 532 pagine mai aperte: 49 contributi). **Proposta**: il voto decide l'ordine, non l'esclusione: si apre prima
+    chi ha voto 1-3, poi, se le aperture lo consentono, anche il voto 0 nell'ordine di oggi (`voto_titoli` = `1`).
 
 **Interruttori da decidere** (4 dicembre: l'unico elenco delle funzioni costruite e non accese, o accese solo a
 richiesta; quando una decisione è presa, la funzione diventa il comportamento normale e la riga si toglie)
