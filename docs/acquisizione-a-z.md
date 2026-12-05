@@ -997,8 +997,8 @@ L'elenco unico di Ubik. Aggiornato il 30 novembre.
 7b. **Quali pagine aprire (3-4 dicembre).** Il criterio vale per ogni raccoglitore che non può aprire tutto.
     **Decisioni**: il modello economico dà un voto da 0 a 3 a titolo e indirizzo (o descrizione) di ogni pagina
     trovata; le pagine con voto 0 non si aprono; nelle corsie si va prima per voto, poi per credibilità e diffusione
-    (le corsie restano, perché dal titolo il modello non indovina il tipo di pagina né le copie). In prova A/B sul giro
-    quotidiano del laboratorio dal 5 dicembre (`voto_titoli` in `registry/nodi-attivi.json`, risultati in
+    (le corsie restano, perché dal titolo il modello non indovina il tipo di pagina né le copie). In prova A/B sul prossimo
+    giro del laboratorio lanciato a mano (`voto_titoli` in `registry/nodi-attivi.json`, risultati in
     `reports/prove/ab-titoli/`); se conferma, diventa normale per tutti i nodi. Aperture portate a 250 a giro nei nodi
     quotidiani e 300 nei settimanali, con il budget del giudice a 0,5 $ (una pagina costa circa 0,0001 $ di modello).
     Le pagine scartate dal giudice si archiviano con il testo già scaricato (`corpus/scarti/NODO/`), senza minuti in
@@ -1018,7 +1018,7 @@ richiesta; quando una decisione è presa, la funzione diventa il comportamento n
 
 | Interruttore | Dove | Stato | Che cosa fa | Quando si decide |
 | --- | --- | --- | --- | --- |
-| Voto del modello sui titoli nel giudice | `voto_titoli` in `registry/nodi-attivi.json` (`ab`, `1`) | prova A/B sul laboratorio dal 5 dicembre; spento sugli altri nodi | prima delle corsie il modello vota la pertinenza dal titolo; in ogni corsia si apre prima per voto (7b) | dopo i risultati della prova: se conferma, normale per tutti i nodi |
+| Voto del modello sui titoli nel giudice | `voto_titoli` in `registry/nodi-attivi.json` (`ab`, `1`) | prova A/B sul laboratorio (`ab`), al prossimo giro lanciato a mano; spento sugli altri nodi | prima delle corsie il modello vota la pertinenza dal titolo; in ogni corsia si apre prima per voto (7b) | dopo i risultati della prova: se conferma, normale per tutti i nodi |
 | GNews: prendere tutto, aprire poco | `"triage": true` per fonte in `registry/gnews-ai.json` | spento; abbonamento sospeso il 4 dicembre e GNews tolto dalla raccolta | tutte le pagine dei risultati GNews, il modello vota titolo e descrizione, si apre solo chi passa (7b) | redazione: prova di una settimana sulla ricerca inglese sull'IA (spesa nuova, minuti) |
 | Il giornale con le fonti in prova | `tiers=approved` nel calendario di `daily.yml` | dal 9 novembre solo fonti approvate | con `tiers` più largo entrano le fonti in prova, GNews compreso | redazione: prima sulla settimana chiusa (7b) |
 | Aprire tutti i risultati dei motori | `tutti` in `runs/catena.request` (`JUDGE_ALL_ENGINES`, `ARCHIVE_PERTINENT`) | solo a richiesta; i giri quotidiani e settimanali no | apre ogni pagina dei motori, che non si può conservare, e archivia le pertinenti (6.4, 6.10) | la decisione del 28 novembre dice «aprire tutti i risultati»: da confermare se vale anche per i giri automatici (minuti) |
@@ -1057,6 +1057,12 @@ lancio, gli originali a pagamento, le newsletter per le fonti bloccate, Common C
 locale per la prima scrematura, il runner sul computer della redazione.
 
 **Decisioni recenti** (le precedenti nell'appendice B e nella storia del repository)
+- 5 dicembre: i nodi si scrivono e si completano in chat da Claude, ora e in futuro per quanto possibile; la creazione
+  automatica del nodo si sviluppa in parallelo e servirà in parte. Nessun giro di nodo a calendario: i giri di
+  acquisizione si lanciano a mano quando si lavora sul nodo (`runs/settimana.request quotidiano nodes=…` o
+  `runs/catena.request`); nei nodi scritti in chat (`nodi_in_chat` in `registry/nodi-attivi.json`) i giri non scrivono
+  nel nodo (niente bozza leggera, decisioni automatiche, integrazione). La prova A/B del voto sui titoli si fa nel
+  prossimo giro lanciato a mano.
 - 3 dicembre: nello scheletro niente verbi tra fonti; un punto conteso è una domanda, le risposte sono fatte di voci e
   sotto ogni voce stanno le fonti che la riprendono, una fonte una volta sola (7.2). La redazione lascia a Claude le
   proposte aperte: entrano in vigore la mappa delle questioni con il controllo di copertura (soglia di tre testate
@@ -1098,7 +1104,7 @@ giri a calendario, a volte di ore, e ne salta alcuni.
 | --- | --- | --- | --- |
 | Ogni giorno 5:23 | Raccolta (`collect.yml`): feed dei registri dell'IA e della scienza, social, fonti in prova, newsletter; Telegram solo a richiesta (i nodi lo cercano da sé quando si aggiornano o nascono: via `telegram` dello scout, `telegram_voices.py`) | nessuno | attivo, una volta al giorno; GNews tolto con l'abbonamento |
 | Ogni giorno 4:23 | Feed dei siti approvati, canali degli autori, Mastodon, anagrafe (`sites.yml`; le parti a pagamento solo a richiesta) | nessuno | attivo, circa 2 minuti |
-| Ogni giorno 5:17 | Giro quotidiano del nodo della matematica (`settimana.yml`): persone, piano, scout, giudice (250 pagine; prova A/B del voto sui titoli), riferimenti, voci, archivio, bilancio, bozza, decisioni, integrazione | Exa, Tavily, DeepSeek; tetto 1 $ al giorno | attivo |
+| Ogni giorno 5:17 | Giro quotidiano dei nodi d'attualità (`settimana.yml`) | Exa, Tavily, DeepSeek | spento dal 5 dicembre: nessun nodo in `quotidiani`; i giri si lanciano a mano quando si lavora sul nodo |
 | Sabato 3:41 | Giro settimanale dei nodi attivi (fair use, data center, contenuti pubblicati, Nord Stream) e approvazioni | Exa, Tavily, DeepSeek | sospeso (`settimanale_automatico` false in `nodi-attivi.json`) |
 | Lunedì 4:17 | Registro dei link, scoperta dei feed, fonti in prova (`links.yml`) | nessuno | sospeso (cron commentato) |
 | Lunedì 4:23 | Il giornale della settimana chiusa (`daily.yml`) | DeepSeek | sospeso (cron commentato) |
