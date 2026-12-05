@@ -1050,6 +1050,12 @@ richiesta; quando una decisione è presa, la funzione diventa il comportamento n
     data nella pagina del nodo, per tutti i moduli; le modifiche si fanno con il materiale già raccolto, senza nuovi giri. Poi il
     formato sugli altri moduli: la sintesi breve, le `VERSIONI` dei punti contesi, le voci. Una regola per scegliere i
     post social da mostrare tra le voci (pertinenza al modulo, nessun errore di fatto; oggi a mano, `SOCIAL_OUT`).
+12b. Fatto il 5 dicembre: il modulo su Navier-Stokes aggiornato con la rivendicazione senza forza esterna del 20
+    novembre (Alpöge e Buckmaster; Lean condizionato a un certificato non pubblicato), la Lean Kernel Arena, il controllo
+    di HumanLean, la risposta di OpenAI a New Scientist e il progetto oai-math-revised (controllo: zero problemi, voce
+    propria del modello al 16%). Pista: parte di questo materiale era in archivio da fine novembre e non era entrato
+    nel modulo, perché la mappa delle questioni legge solo le fonti già scelte: farla girare anche sulle pagine buone
+    dell'archivio del nodo che toccano il modulo.
 13. Il controllo di aderenza frase per frase anche per il testo scritto in chat.
 14. Un nodo nuovo con la strada del laboratorio, misurato contro Wikipedia con i costi.
 15. Il modello dei dati del sito e un prototipo in sola lettura (`docs/modello-dati.md`).
